@@ -25,7 +25,7 @@ implementation of capsule-based firmware update and recovery is used to build a 
 firmware images, production firmware updates, or production recovery images, then the product 
 owner must create and manage their **production signing keys**.
 
-# Common capsule use cases
+# Common Capsule Use Cases
 
 * [Adding support for a Signed Capsule to perform System Firmware Update](Capsule-Based-System-Firmware-Update)
 * [Adding support for a Signed Capsule to perform a Device Firmware Update](Capsule-Based-Device-Firmware-Update)
