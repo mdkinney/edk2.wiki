@@ -27,7 +27,7 @@ owner must create and manage their own signing keys.
 
 # Common capsule use cases
 
-* Adding support for a Signed Capsule to perform System Firmware Update
+* [Adding support for a Signed Capsule to perform System Firmware Update](Capsule-based-System-Firmware-Update)
 * Adding support for a Signed Capsule to perform a Device Firmware Update
 * Adding support for a Capsule to perform a CPU Microcode Update 
 * Adding support for a Signed Recovery Image
