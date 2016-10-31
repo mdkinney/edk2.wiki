@@ -1,4 +1,13 @@
-This page provides instructions to add a system firmware update feature using signed capsules.
+This page provides instructions to add a system firmware update feature using signed capsules,
+test the this feature using *test signing keys*, an example of how to generate new
+signing keys using OpenSSL command line utilities, and how to test this feature using new
+signing keys.
+
+* Implement Capsule related Platform Components
+* Add CAPSULE_ENABLE feature to Platform DSC/FDF Files
+* Verify CAPSULE_ENABLE Feature using Test Signing Keys
+* How to Generate Signing Keys using OpenSSL Command Line Utilities
+* Verify CAPSULE_ENABLE Feature using new Signing Keys
 
 ------------------------------------------
 # Implement Platform Modules and Libraries
