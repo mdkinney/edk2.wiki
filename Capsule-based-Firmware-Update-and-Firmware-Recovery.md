@@ -1,5 +1,3 @@
-# Capsule-based Firmware Update and Firmware Recovery
-
 This page describes the capsule feature along with a few of the common capsule use cases.
 The [UEFI Specification](http://www.uefi.org) and the [PI Specification](hhtp://www.uefi.org)
 provide details on the services, tables, and variables associated with the use of capsules to 
