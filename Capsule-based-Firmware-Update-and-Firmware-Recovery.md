@@ -23,7 +23,7 @@ EDK II implementation of capsule-based firmware update and firmware recovery pro
 **test signing keys** that may be used during firmware development and debug.  If the EDK II
 implementation of capsule-based firmware update and recovery is used to build a production
 firmware images, production firmware updates, or production recovery images, then the product 
-owner must create and manage their own signing keys.
+owner must create and manage their **production signing keys**.
 
 # Common capsule use cases
 
