@@ -30,4 +30,4 @@ owner must create and manage their **production signing keys**.
 * [Adding support for a Signed Capsule to perform System Firmware Update](Capsule-based-System-Firmware-Update)
 * Adding support for a Signed Capsule to perform a Device Firmware Update
 * Adding support for a Capsule to perform a CPU Microcode Update 
-* Adding support for a Signed Recovery Image
+* [Adding support for a Signed Recovery Image](Capsule-Based-System-Recovery-Image)
