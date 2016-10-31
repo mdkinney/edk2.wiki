@@ -33,7 +33,11 @@ file.  The PEIM is responsible for reading the RAW section and setting the `VOID
 Management Protocol for the system firmware uses this PCD to determine the current version of 
 the system firmware.
 
-A complete example of this PEIM can be found at `QuarkPlatformPkg/Feature/Capsule/SystemFirmwareDescriptor`
+A complete examples of this PEIM can be found at 
+
+`QuarkPlatformPkg/Feature/Capsule/SystemFirmwareDescriptor`
+`Vlv2TbltDevicePkg/Feature/Capsule/SystemFirmwareDescriptor`
+
 It is recommended that the System Firmware Descriptor PEIM implementation be placed in a platform 
 package in the path `<Your Platform Package>/Feature/Capsule/Library/SystemFirmwareDescriptor`.
 
@@ -101,8 +105,9 @@ FileGuid    = AF9C9EB2-12AD-4D3E-A4D4-96F6C9966215  # PcdEdkiiSystemFirmwareFile
 
 Complete examples of System Firmware Update Configuration INI Files can be found at:
 
-`QuarkPlatformPkg\Feature\Capsule\SystemFirmwareUpdateConfig\SystemFirmwareUpdateConfig.ini`
-`Vlv2TbltDevicePkg\Feature\Capsule\SystemFirmwareUpdateConfig\SystemFirmwareUpdateConfig.ini`
+`QuarkPlatformPkg/Feature/Capsule/SystemFirmwareUpdateConfig/SystemFirmwareUpdateConfig.ini`
+`Vlv2TbltDevicePkg/Feature/Capsule/SystemFirmwareUpdateConfig/SystemFirmwareUpdateConfig.ini`
+`Vlv2TbltDevicePkg/Feature/Capsule/SystemFirmwareUpdateConfig/SystemFirmwareUpdateConfigGcc.ini`
 
 It is recommended that the System Firmware Update Configuration INI file implementation be placed
 in a platform package in the path `<Your Platform Package>/Feature/Capsule/Library/SystemFirmwareUpdateConfig`.
