@@ -89,8 +89,9 @@ Update0 = MyPlatformFvMain
 
 For each `UpdateX` statement, there must be section with the assigned name.  In this example
 the unique component name is `MyPlatformFvMain`.  The component section provides the type
-of firmware type, address type, and address ranges that match the address ranges from the 
-platform FDF file.  The example below shows the '[MyPlatformFvMain]` section from the `[Head]` 
+of firmware type, address type, the address range from the capsule image to read, and the 
+address range of the non-volatile storage device to update using `PlatformFlashAccessLib` 
+implemented above.  The example below shows the '[MyPlatformFvMain]` section from the `[Head]` 
 example above.
 
 ```
@@ -103,7 +104,9 @@ ImageOffset = 0x00500000    # Image offset of this SystemFirmware image
 FileGuid    = AF9C9EB2-12AD-4D3E-A4D4-96F6C9966215  # PcdEdkiiSystemFirmwareFileGuid
 ```
 
-Complete examples of System Firmware Update Configuration INI Files can be found at:
+Complete examples of System Firmware Update Configuration INI Files can be found the paths
+listed below.  These examples build a capsule that may be used for both system firmware 
+update and system firmware recovery.
 
 `QuarkPlatformPkg/Feature/Capsule/SystemFirmwareUpdateConfig/SystemFirmwareUpdateConfig.ini`
 `Vlv2TbltDevicePkg/Feature/Capsule/SystemFirmwareUpdateConfig/SystemFirmwareUpdateConfig.ini`
