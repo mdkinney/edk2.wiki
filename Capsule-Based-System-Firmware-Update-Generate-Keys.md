@@ -1,6 +1,6 @@
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
 
-These instructions generate a new PKCS7 certificate chain using OpenSSL command line utilities.
+These instructions generate a new PKCS7 Certificate Chain using OpenSSL command line utilities.
 
 ## Setup OpenSSL Command Line Utilities Environment
 ---------------------------------------------------
