@@ -1,3 +1,5 @@
+[Back to Capsule Based Firmware Update and Firmware Recover Common Use Cases](Capsule-Based-Firmware-Update-and-Firmware-Recovery#common-capsule-use-cases)
+
 This page provides instructions to add a system firmware update feature using signed capsules,
 test the this feature using *test signing keys*, an example of how to generate new
 signing keys using OpenSSL command line utilities, and how to test this feature using new
@@ -99,3 +101,5 @@ Make sure the following library mappings are in the `[LibraryClasses.common.DXE_
 * How does the feature work?  What components/services are involved?  Picture.
 * How to add feature to a platform
 * How to verify that the feature works
+
+[Back to Capsule Based Firmware Update and Firmware Recover Common Use Cases](Capsule-Based-Firmware-Update-and-Firmware-Recovery#common-capsule-use-cases)
