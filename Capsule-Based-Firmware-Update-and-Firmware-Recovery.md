@@ -1,3 +1,5 @@
+[Back to EDK II Features](https://github.com/mdkinney/edk2/wiki)
+
 This page describes the capsule feature along with a few of the common capsule use cases.
 The [UEFI Specification](http://www.uefi.org) and the [PI Specification](hhtp://www.uefi.org)
 provide details on the services, tables, and variables associated with the use of capsules to 
@@ -31,3 +33,5 @@ owner must create and manage their **production signing keys**.
 * [Adding support for a Signed Capsule to perform a Device Firmware Update](Capsule-Based-Device-Firmware-Update)
 * [Adding support for a Capsule to perform a CPU Microcode Update](Capsule-Based-CPU-Microcode-Update)
 * [Adding support for a Signed Recovery Image](Capsule-Based-System-Recovery-Image)
+
+[Back to EDK II Features](https://github.com/mdkinney/edk2/wiki)
