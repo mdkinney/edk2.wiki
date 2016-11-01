@@ -81,8 +81,12 @@ PEI CPU architecture of IA32.  Replace IA32 with PEI CPU Architecture for your p
 
 Update BdsDxe.inf `<LibraryClasses>` section to use the PKCS7 based FMP Authentication Library
 from the `SecurityPkg`.  If `CAPSULE_ENABLE` is `FALSE`, then use the Null FMP Authentication Library.
+If `CAPSULE_ENABLE` is `TRUE`, then add the EsrtDxe module, the SystemFirmwareUpdateDxe module, 
+and the UEFI Application CapsuleApp to the `[Components]` section.  **NOTE:** The example below uses a 
+DXE CPU architecture of X64.  Replace X64 with DXE CPU Architecture for your platform.
 
 ```
+[Components.X64]
   MdeModulePkg/Universal/BdsDxe/BdsDxe.inf {
     <LibraryClasses>
 !if $(CAPSULE_ENABLE)
@@ -91,6 +95,24 @@ from the `SecurityPkg`.  If `CAPSULE_ENABLE` is `FALSE`, then use the Null FMP A
       FmpAuthenticationLib|MdeModulePkg/Library/FmpAuthenticationLibNull/FmpAuthenticationLibNull.inf
 !endif
   }
+
+!if $(CAPSULE_ENABLE)
+  MdeModulePkg/Universal/EsrtDxe/EsrtDxe.inf
+
+  SignedCapsulePkg/Universal/SystemFirmwareUpdate/SystemFirmwareReportDxe.inf {
+    <LibraryClasses>
+      FmpAuthenticationLib|SecurityPkg/Library/FmpAuthenticationLibPkcs7/FmpAuthenticationLibPkcs7.inf
+  }
+  SignedCapsulePkg/Universal/SystemFirmwareUpdate/SystemFirmwareUpdateDxe.inf {
+    <LibraryClasses>
+      FmpAuthenticationLib|SecurityPkg/Library/FmpAuthenticationLibPkcs7/FmpAuthenticationLibPkcs7.inf
+  }
+
+  MdeModulePkg/Application/CapsuleApp/CapsuleApp.inf {
+    <LibraryClasses>
+      PcdLib|MdePkg/Library/DxePcdLib/DxePcdLib.inf
+  }
+!endif
 ```
 
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
