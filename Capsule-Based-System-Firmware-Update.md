@@ -3,7 +3,7 @@ test the this feature using *test signing keys*, an example of how to generate n
 signing keys using OpenSSL command line utilities, and how to test this feature using new
 signing keys.
 
-* Implement Capsule related Platform Components
+* [Implement Capsule related Platform Components](Capsule-Based-System-Firmware-Update-Implementation)
 * Add CAPSULE_ENABLE feature to Platform DSC/FDF Files
 * Verify CAPSULE_ENABLE Feature using Test Signing Keys
 * How to Generate Signing Keys using OpenSSL Command Line Utilities
