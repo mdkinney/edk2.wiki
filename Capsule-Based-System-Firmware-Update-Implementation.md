@@ -1,3 +1,5 @@
+Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
+
 -----------------------------------------------
 # Implement a `PlatformFlashAccessLib` Instance
 -----------------------------------------------
@@ -116,3 +118,4 @@ update and system firmware recovery.
 It is recommended that the System Firmware Update Configuration INI file implementation be placed
 in a platform package in the path `<Your Platform Package>/Feature/Capsule/Library/SystemFirmwareUpdateConfig`.
 
+Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
