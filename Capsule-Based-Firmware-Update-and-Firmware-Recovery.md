@@ -29,9 +29,9 @@ owner must create and manage their **production signing keys**.
 
 # Common Capsule Use Cases
 
-* [Adding support for a Signed Capsule to perform System Firmware Update](Capsule-Based-System-Firmware-Update)
-* [Adding support for a Signed Capsule to perform a Device Firmware Update](Capsule-Based-Device-Firmware-Update)
-* [Adding support for a Capsule to perform a CPU Microcode Update](Capsule-Based-CPU-Microcode-Update)
-* [Adding support for a Signed Recovery Image](Capsule-Based-System-Recovery-Image)
+* [Using a Signed Capsule to perform System Firmware Update](Capsule-Based-System-Firmware-Update)
+* [Using a Signed Capsule to perform a Device Firmware Update](Capsule-Based-Device-Firmware-Update)
+* [Using a Capsule to perform a CPU Microcode Update](Capsule-Based-CPU-Microcode-Update)
+* [Using a Signed Capsule as a System Firmware Recovery Image](Capsule-Based-System-Recovery-Image)
 
 [Back to EDK II Features](https://github.com/mdkinney/edk2/wiki#edk-ii-features)
