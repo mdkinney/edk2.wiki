@@ -79,4 +79,18 @@ PEI CPU architecture of IA32.  Replace IA32 with PEI CPU Architecture for your p
 !endif
 ```
 
+Update BdsDxe.inf `<LibraryClasses>` section to use the PKCS7 based FMP Authentication Library
+from the `SecurityPkg`.  If `CAPSULE_ENABLE` is `FALSE`, then use the Null FMP Authentication Library.
+
+```
+  MdeModulePkg/Universal/BdsDxe/BdsDxe.inf {
+    <LibraryClasses>
+!if $(CAPSULE_ENABLE)
+      FmpAuthenticationLib|SecurityPkg/Library/FmpAuthenticationLibPkcs7/FmpAuthenticationLibPkcs7.inf
+!else
+      FmpAuthenticationLib|MdeModulePkg/Library/FmpAuthenticationLibNull/FmpAuthenticationLibNull.inf
+!endif
+  }
+```
+
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
