@@ -2,6 +2,10 @@ Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Upd
 
 ## Update `[Defines]` Section of Platform DSC
 ---------------------------------------------
+Add the following `CAPSULE_ENABLE` define to the `[Defines]` section with a default 
+value of `FALSE`.  The capsule-based system firmware update feature can be enabled by
+passing in `-D CAPSULE_ENABLE` flag on to the EDK II build command.
+
 ```
   #
   # Used to enable/disable capsule update features.  The default is FALSE for disabled.
