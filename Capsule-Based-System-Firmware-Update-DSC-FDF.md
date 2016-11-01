@@ -61,7 +61,7 @@ Make sure the following library mappings are in the `[LibraryClasses.common.DXE_
 !endif
 ```
 
-## Update [Components] Sections of Platform DSC
+## Update `[Components]` Sections of Platform DSC
 -----------------------------------------------
 
 **NOTE: This example below uses a PEI CPU architecture of IA32.  Replace IA32 with PEI CPU Architecture**
