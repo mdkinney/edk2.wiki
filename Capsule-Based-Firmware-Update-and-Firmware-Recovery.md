@@ -1,7 +1,7 @@
 [Back to EDK II Features](https://github.com/mdkinney/edk2/wiki#edk-ii-features)
 
 This page describes the capsule feature along with a few of the common capsule use cases.
-The [UEFI Specification](http://www.uefi.org) and the [PI Specification](hhtp://www.uefi.org)
+The [UEFI Specification](http://www.uefi.org) and the [PI Specification](http://www.uefi.org)
 provide details on the services, tables, and variables associated with the use of capsules to 
 support firmware update and recovery.  These include:
 * [UEFI] `UpdateCapsule()` and `QueryCapsuleCapabilioties()` Runtime Services
