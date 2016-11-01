@@ -1,5 +1,5 @@
 This page provides instructions to add a system firmware update feature using signed capsules,
-test the this feature using *test signing keys*, an example of how to generate new
+test the this feature using **test signing keys**, an example of how to generate new
 signing keys using OpenSSL command line utilities, and how to test this feature using new
 signing keys.
 
