@@ -1,3 +1,4 @@
+-----------------------------------------------
 # Implement a `PlatformFlashAccessLib` Instance
 -----------------------------------------------
 
@@ -21,6 +22,7 @@ PerformFlashWrite (
   );
 ```
 
+----------------------------------------------
 # Implement a System Firmware Descriptor PEIM
 ----------------------------------------------
 
@@ -66,6 +68,7 @@ typedef struct {
 } IMAGE_DESCRIPTOR;
 ```
 
+-----------------------------------------------------------
 # Implement a System Firmware Update Configuration INI File
 -----------------------------------------------------------
 
