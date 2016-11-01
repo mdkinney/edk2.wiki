@@ -2,6 +2,8 @@ Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Upd
 
 These instructions generate a new PKCS7 Certificate Chain using OpenSSL command line utilities.
 
+**NOTE:** These instructions only cover how to generate a new PKCS7 Certificate Chain.  It is up to the product owner to properly handle and protect a PKCS7 Certificate Chain used to sign capsule based system firmware update images. 
+
 ## Setup OpenSSL Command Line Utilities Environment
 ---------------------------------------------------
 **NOTE:** Below steps are required for Windows. Linux may have setup the OpenSSL environment correctly.
