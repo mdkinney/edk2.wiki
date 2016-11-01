@@ -67,8 +67,9 @@ Make sure the following library mappings are in the `[LibraryClasses.common.DXE_
 
 ## Update `[Components]` Sections of Platform DSC
 -----------------------------------------------
-
-**NOTE: This example below uses a PEI CPU architecture of IA32.  Replace IA32 with PEI CPU Architecture**
+Add the platform specific System Firmware Descriptor PEIM implemented in an earlier step to
+the `[Components]` section with the rest of the PEIMs.  **NOTE:** The example below uses a 
+PEI CPU architecture of IA32.  Replace IA32 with PEI CPU Architecture for your platform.
 
 ```
 [Components.IA32]
