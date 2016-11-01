@@ -1,98 +1,107 @@
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
 
-# Step by step to generate PKCS7 certificate chain
+These instructions generate a new PKCS7 certificate chain using OpenSSL command line utilities.
 
-This readme provides some samples to generate PKCS7 certificate chain step by step.
+## Setup OpenSSL Command Line Utilities Environment
+---------------------------------------------------
+**NOTE:** Below steps are required for Windows. Linux may have setup the OpenSSL environment correctly.
 
-## How to generate PKCS7 certificate chain via OPENSSL
-* Set OPENSSL environment.
+``` 
+set OPENSSL_HOME=c:\home\openssl\openssl-[version]
+set OPENSSL_CONF=%OPENSSL_HOME%\apps\openssl.cnf
+```
 
-NOTE: Below steps are required for Windows. Linux may already have the OPENSSL environment correctly.
- 
-`set OPENSSL_HOME=c:\home\openssl\openssl-[version]`
+When OpenSSL (`req` or `ca` command) is used to generate certificates, OpenSSL uses the `openssl.cnf` file for configuration data.  The `-config path/to/openssl.cnf` flag can be used to provide a different path to a config file.
 
-`set OPENSSL_CONF=%OPENSSL_HOME%\apps\openssl.cnf`
-
-When a user uses OpenSSL (req or ca command) to generate the certificates, OpenSSL will use the openssl.cnf file as the configuration data (can use “-config path/to/openssl.cnf” to describe the specific config file).
-
-The user need check the openssl.cnf file, to find your CA path setting, e.g. check if the path exists in [ CA_default ] section.
+The `openssl.cnf` file must be reviewed to find the current CA path setting.
 
     [ CA_default ]
         dir = ./demoCA              # Where everything is kept
 
-You may need the following steps for initialization:
+The following initialization steps may be required:
 
-    rd ./demoCA /S/Q
-    mkdir ./demoCA
-    echo "" > ./demoCA/index.txt
-    echo 01 > ./demoCA/serial
-    mkdir ./demoCA/newcerts
+```
+rd ./demoCA /S/Q
+mkdir ./demoCA
+echo "" > ./demoCA/index.txt
+echo 01 > ./demoCA/serial
+mkdir ./demoCA/newcerts
+```
 
-* Generate the certificate chain:
+## Generate a new PKCS7 Certificate Chain
+-----------------------------------------
+**NOTE:** User MUST set a UNIQUE prefix on all files when generating a new certificate.  The prefix used in all examples below is `New`.
 
-NOTE: User MUST set a UNIQUE "Common Name" on the different certificate
+Generate a new key:
 
-1) Test Root CA certificate:
+```
+openssl genrsa -aes256 -out NewRoot.key 2048
+```
 
-Generate key:
+Generate a new certificate:
 
-`openssl genrsa -aes256 -out TestRoot.key 2048`
+```
+openssl req -new -x509 -days 3650 -key NewRoot.key -out NewRoot.crt
+openssl x509 -in NewRoot.crt -out NewRoot.cer -outform DER
+openssl x509 -inform DER -in NewRoot.cer -outform PEM -out NewRoot.pub.pem
+```
 
-Generate certificate:
-
-`openssl req -new -x509 -days 3650 -key TestRoot.key -out TestRoot.crt`
-
-`openssl x509 -in TestRoot.crt -out TestRoot.cer -outform DER`
-
-`openssl x509 -inform DER -in TestRoot.cer -outform PEM -out TestRoot.pub.pem`
-
-2) Test Sub certificate:
-
-Generate key:
-
-`openssl genrsa -aes256 -out TestSub.key 2048`
-
-Generate certificate:
-
-`openssl req -new -days 3650 -key TestSub.key -out TestSub.csr`
-
-`openssl ca -extensions v3_ca -in TestSub.csr -days 3650 -out TestSub.crt -cert TestRoot.crt -keyfile TestRoot.key`
-
-`openssl x509 -in TestSub.crt -out TestSub.cer -outform DER`
-
-`openssl x509 -inform DER -in TestSub.cer -outform PEM -out TestSub.pub.pem`
-
-3) Test user certificate:
+## Generate Sub Certificate
+---------------------------
 
 Generate key:
 
-`openssl genrsa -aes256 -out TestCert.key 2048`
+```
+openssl genrsa -aes256 -out NewSub.key 2048
+```
 
 Generate certificate:
 
-`openssl req -new -days 3650 -key TestCert.key -out TestCert.csr`
+```
+openssl req -new -days 3650 -key NewSub.key -out NewSub.csr
+openssl ca -extensions v3_ca -in NewSub.csr -days 3650 -out NewSub.crt -cert NewRoot.crt -keyfile NewRoot.key
+openssl x509 -in NewSub.crt -out NewSub.cer -outform DER
+openssl x509 -inform DER -in NewSub.cer -outform PEM -out NewSub.pub.pem
+```
 
-`openssl ca -in TestCert.csr -days 3650 -out TestCert.crt -cert TestSub.crt -keyfile TestSub.key`
+## Generate User Certificate
+----------------------------
 
-`openssl x509 -in TestCert.crt -out TestCert.cer -outform DER`
+Generate key:
 
-`openssl x509 -inform DER -in TestCert.cer -outform PEM -out TestCert.pub.pem`
+```
+openssl genrsa -aes256 -out NewCert.key 2048
+```
 
-Convert Key and Certificate for signing (password is removed here via "-nodes")
+Generate certificate:
 
-`openssl pkcs12 -export -out TestCert.pfx -inkey TestCert.key -in TestCert.crt`
+```
+openssl req -new -days 3650 -key NewCert.key -out NewCert.csr
+openssl ca -in NewCert.csr -days 3650 -out NewCert.crt -cert NewSub.crt -keyfile NewSub.key
+openssl x509 -in NewCert.crt -out NewCert.cer -outform DER
+openssl x509 -inform DER -in NewCert.cer -outform PEM -out NewCert.pub.pem
+```
 
-`openssl pkcs12 -in TestCert.pfx -nodes -out TestCert.pem`
+Convert Key and Certificate for signing.  Ppassword is removed with `-nodes` flag.
 
-* Verify
+```
+openssl pkcs12 -export -out NewCert.pfx -inkey NewCert.key -in NewCert.crt
+openssl pkcs12 -in NewCert.pfx -nodes -out NewCert.pem
+```
 
-1) Sign:
+## Verify new PKCS7 Certificate Chain
+-------------------------------------
 
-`openssl smime -sign -binary -signer TestCert.pem -outform DER -md sha256 -certfile TestSub.pub.pem -out test.bin.p7 -in test.bin`
+Sign:
 
-2) Verify:
+```
+openssl smime -sign -binary -signer NewCert.pem -outform DER -md sha256 -certfile NewSub.pub.pem -out test.bin.p7 -in test.bin
+```
 
-`openssl smime -verify -inform DER -in test.bin.p7 -content test.bin -CAfile TestRoot.pub.pem -out test.org.bin`
+Verify:
 
+```
+openssl smime -verify -inform DER -in test.bin.p7 -content test.bin -CAfile NewRoot.pub.pem -out test.org.bin
+```
 
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
