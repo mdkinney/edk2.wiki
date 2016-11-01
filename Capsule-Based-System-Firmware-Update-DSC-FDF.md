@@ -1,3 +1,5 @@
+Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
+
 ------------------------------------------------------
 # Add CAPSULE_ENABLE feature to Platform DSC/FDF Files
 ------------------------------------------------------
@@ -71,3 +73,5 @@ Make sure the following library mappings are in the `[LibraryClasses.common.DXE_
   <Your Platform Package>/Feature/Capsule/SystemFirmwareDescriptor/SystemFirmwareDescriptor.inf
 !endif
 ```
+
+Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
