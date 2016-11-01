@@ -5,7 +5,7 @@ These instructions generate a new PKCS7 Certificate Chain using OpenSSL command 
 **NOTE:** These instructions only cover how to generate a new PKCS7 Certificate Chain.  It is up to the product owner to properly handle and protect a PKCS7 Certificate Chain used to sign capsule based system firmware update images. 
 
 ## Setup OpenSSL Command Line Utilities Environment
----------------------------------------------------
+
 **NOTE:** Below steps are required for Windows. Linux may have setup the OpenSSL environment correctly.
 
 ``` 
@@ -31,7 +31,7 @@ mkdir ./demoCA/newcerts
 ```
 
 ## Generate a new PKCS7 Certificate Chain
------------------------------------------
+
 **NOTE:** User MUST set a UNIQUE prefix on all files when generating a new certificate.  The prefix used in all examples below is `New`.
 
 Generate a new key:
@@ -49,7 +49,6 @@ openssl x509 -inform DER -in NewRoot.cer -outform PEM -out NewRoot.pub.pem
 ```
 
 ## Generate Sub Certificate
----------------------------
 
 Generate key:
 
@@ -67,7 +66,6 @@ openssl x509 -inform DER -in NewSub.cer -outform PEM -out NewSub.pub.pem
 ```
 
 ## Generate User Certificate
-----------------------------
 
 Generate key:
 
@@ -92,15 +90,14 @@ openssl pkcs12 -in NewCert.pfx -nodes -out NewCert.pem
 ```
 
 ## Verify new PKCS7 Certificate Chain
--------------------------------------
 
-Sign:
+Sign a Binary File:
 
 ```
 openssl smime -sign -binary -signer NewCert.pem -outform DER -md sha256 -certfile NewSub.pub.pem -out test.bin.p7 -in test.bin
 ```
 
-Verify:
+Authenticate Signature of a Binary File:
 
 ```
 openssl smime -verify -inform DER -in test.bin.p7 -content test.bin -CAfile NewRoot.pub.pem -out test.org.bin
