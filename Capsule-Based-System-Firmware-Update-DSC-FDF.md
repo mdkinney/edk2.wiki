@@ -1,10 +1,8 @@
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
 
-------------------------------------------------------
-# Add CAPSULE_ENABLE feature to Platform DSC/FDF Files
-------------------------------------------------------
-
-## Add `CAPSULE_ENABLE` to the `[Defines]` section of Platform DSC
+------------------------------------------------------------------
+# Add `CAPSULE_ENABLE` to the `[Defines]` section of Platform DSC
+------------------------------------------------------------------
 ```
   #
   # Used to enable/disable capsule update features.  The default is FALSE for disabled.
@@ -18,7 +16,9 @@ Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Upd
   DEFINE CAPSULE_ENABLE = FALSE
 ```
 
-## Update Library Class to Library Instance Mappings in Platform DSC
+-------------------------------------------------------------------
+# Update Library Class to Library Instance Mappings in Platform DSC
+-------------------------------------------------------------------
 
 Make sure the following library mappings are in the `[LibraryClasses]` section.  The path to 
 the `PlatformFlashAccessLib` must be updated to match the path to the implementation provided
@@ -52,7 +52,9 @@ Make sure the following library mappings are in the `[LibraryClasses.common.DXE_
 !endif
 ```
 
-## Update PCD sections in Platform DSC
+-------------------------------------
+# Update PCD sections in Platform DSC
+-------------------------------------
 
 ```
 [PcdsDynamicExDefault.common.DEFAULT]
@@ -62,7 +64,9 @@ Make sure the following library mappings are in the `[LibraryClasses.common.DXE_
 !endif
 ```
 
-## Add System Firmware Descriptor to Platform DSC PEI Components
+---------------------------------------------------------------
+# Add System Firmware Descriptor to Platform DSC PEI Components
+---------------------------------------------------------------
 
 **NOTE: This example below uses a PEI CPU architecture of IA32.  Replace IA32 with PEI CPU Architecture**
 
