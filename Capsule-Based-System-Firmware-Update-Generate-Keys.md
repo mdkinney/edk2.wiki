@@ -84,7 +84,7 @@ openssl x509 -in NewCert.crt -out NewCert.cer -outform DER
 openssl x509 -inform DER -in NewCert.cer -outform PEM -out NewCert.pub.pem
 ```
 
-Convert Key and Certificate for signing.  Ppassword is removed with `-nodes` flag.
+Convert Key and Certificate for signing.  Password is removed with `-nodes` flag.
 
 ```
 openssl pkcs12 -export -out NewCert.pfx -inkey NewCert.key -in NewCert.crt
