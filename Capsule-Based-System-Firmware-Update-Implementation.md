@@ -61,19 +61,6 @@ set to an array of one or more GUID values for the capsules the platform support
 #define IMAGE_TYPE_ID_GUID    {0xe698490d, 0xc1fa, 0x47fd, { 0x86, 0x3, 0x69, 0xcd, 0x67, 0x8c, 0x5c, 0x39} }
 ```
 
-If the strings are longer than 16 characters, then the following structure must also be 
-updated with the maximum size of each string.
-
-```
-typedef struct {
-  EDKII_SYSTEM_FIRMWARE_IMAGE_DESCRIPTOR  Descriptor;
-  // real string data
-  CHAR16                                  ImageIdNameStr[16];
-  CHAR16                                  VersionNameStr[16];
-  CHAR16                                  PackageVersionNameStr[16];
-} IMAGE_DESCRIPTOR;
-```
-
 ## Implement a System Firmware Update Configuration INI File
 -----------------------------------------------------------
 
