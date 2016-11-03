@@ -67,15 +67,15 @@ The following `#defines` from `SystemFirmwareDescriptor.aslc` are the ones that 
 ## Implement a System Firmware Update Configuration INI File
 -----------------------------------------------------------
 
-This file provides the inventory of components in a capsule that is used by the 
-Firmware Management Protocol for the system firmware to update one or more components
-in the system firmware non-volatile storage device using the `PlatformFlashAccessLib` 
-instance implemented in the step above.  
+This a System Firmware Update Configuration INI file provides the inventory of components
+in a capsule that are used by the system firmware's Firmware Management Protocol to update
+one or more components in the system firmware's non-volatile storage device using the 
+`PlatformFlashAccessLib` instance implemented in the step above.
 
-This file is an ASCII text file in an INI file format.  The first section must be called
-`[Head]`.  The value of `NumHeadUpdate` must be set to the number of components in the
-inventory.  There must be an `UpdateX` statement assigned to a unique name for each component
-in the inventory.   The example below shows a `[Head]` section that describes a single component.
+This INI file is an ASCII text file.  The first section is `[Head]`.  The value of `NumHeadUpdate`
+must be set to the number of components in the inventory.  There must be an `UpdateX` statement 
+assigned to a unique name for each component in the inventory.   The example below shows a 
+`[Head]` section that describes a single component.
 
 ```
 [Head]
@@ -85,23 +85,33 @@ Update0 = MyPlatformFvMain
 
 For each `UpdateX` statement, there must be section with the assigned name.  In this example
 the unique component name is `MyPlatformFvMain`.  The component section provides the type
-of firmware type, address type, the address range from the capsule image to read, and the 
-address range of the non-volatile storage device to update using `PlatformFlashAccessLib` 
-implemented above.  The example below shows the `[MyPlatformFvMain]` section from the `[Head]` 
-example above.
+of firmware, address type, FFS file GUID from the capsule image to use, the address range of
+FFS file to read, and the address range of the system's non-volatile storage device to update 
+using `PlatformFlashAccessLib` implemented above.  The example below shows the 
+`[MyPlatformFvMain]` section from the `[Head]` example above.
 
 ```
 [MyPlatformFvMain]
 FirmwareType = 0            # SystemFirmware
-AddressType = 0             # 0 - relative address, 1 - absolute address.
-BaseAddress = 0x00500000    # Base address offset on flash
-Length      = 0x001E0000    # Length
-ImageOffset = 0x00500000    # Image offset of this SystemFirmware image
-FileGuid    = AF9C9EB2-12AD-4D3E-A4D4-96F6C9966215  # PcdEdkiiSystemFirmwareFileGuid
+AddressType  = 0             # 0 - relative address, 1 - absolute address.
+BaseAddress  = 0x00500000    # Base address offset on flash
+Length       = 0x001E0000    # Length
+ImageOffset  = 0x00500000    # Image offset of this SystemFirmware image
+FileGuid     = AF9C9EB2-12AD-4D3E-A4D4-96F6C9966215  # PcdEdkiiSystemFirmwareFileGuid
 ```
 
+* **`FirmwareType`**: `0` - SystemFirmware, `1` - NvRam.
+* **`AddressType`**: `0` - relative address, `1` - absolute address.
+* **`BaseAddress`**: Base address offset of non-volatile storage device in hexidecimal (e.g. `0x00400000`)
+* **`Length`**: Image Length in hexidecimal (e.g. `0x00001000`)
+* **`ImageOffset`**: Image offset of data in FileGuid FFS file in hexidecimal (e.g. `0x00400000`)
+* **`FileGuid`**: Register format GUID of FFS File GUID in FmpPayload (e.g. `AF9C9EB2-12AD-4D3E-A4D4-96F6C996621`)
+
+**NOTE:** A `[Name?]` section may have different `FileGuid`.  Only the ones whose `FileGuid` matches 
+`PcdEdkiiSystemFirmwareFileGuid` are used.  Non-matching ones are ignored.
+
 Complete examples of System Firmware Update Configuration INI Files can be found the paths
-listed below.  These examples build a capsule that may be used for both system firmware 
+listed below.  These examples build capsules that may be used for both system firmware 
 update and system firmware recovery.
 
 * `QuarkPlatformPkg/Feature/Capsule/SystemFirmwareUpdateConfig/SystemFirmwareUpdateConfig.ini`
