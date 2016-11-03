@@ -42,10 +42,11 @@ package in the path `<Your Platform Package>/Feature/Capsule/Library/SystemFirmw
 
 The System Firmware Descriptor information is implemented in the file `SystemFirmwareDescriptor.aslc`.
 The version and string information must be updated for the system firmware update requirements.
-The `IMAGE_TYPE_ID_GUID` define must be set to a new GUID value for this platform.  This same
-GUID value must be one of the GUID values the platform supports for Capsule Base System Firmware
-Updates.  The PCD called `gEfiMdeModulePkgTokenSpaceGuid.PcdSystemFmpCapsuleImageTypeIdGuid` is
-set to an array of one or more GUID values for the capsules the platform supports. 
+The `IMAGE_TYPE_ID_GUID` define must be set to a new GUID value for the platform.  This GUID value 
+must be one of the GUID values the platform supports for Capsule Base System Firmware Updates.  
+The PCD called `gEfiMdeModulePkgTokenSpaceGuid.PcdSystemFmpCapsuleImageTypeIdGuid` is
+set to an array of one or more of `IMAGE_TYPE_ID_GUID` values in the Platform DSC file described 
+[here](Capsule-Based-System-Firmware-Update-DSC-FDF#update-pcds-sections-of-platform-dsc).
 
 ```
 #define PACKAGE_VERSION                     0xFFFFFFFF
