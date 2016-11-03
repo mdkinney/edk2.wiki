@@ -45,19 +45,21 @@ The version and string information must be updated for the system firmware updat
 The `IMAGE_TYPE_ID_GUID` define must be set to a new GUID value(using C structure syntax) for the 
 platform.  This GUID value must be one of the GUID values the platform supports for Capsule Base 
 System Firmware Updates.  The PCD called `gEfiMdeModulePkgTokenSpaceGuid.PcdSystemFmpCapsuleImageTypeIdGuid`
-is set to an array of one or more of `IMAGE_TYPE_ID_GUID` values (using byte array syntax) in the Platform
-DSC file described [here](Capsule-Based-System-Firmware-Update-DSC-FDF#update-pcds-sections-of-platform-dsc).
+is set to an array of one or more of `IMAGE_TYPE_ID_GUID` values (using byte array syntax) in the
+Platform DSC file described [here](Capsule-Based-System-Firmware-Update-DSC-FDF#update-pcds-sections-of-platform-dsc).
+
+The following `#defines` from `SystemFirmwareDescriptor.aslc` are the ones that need to be updated.
 
 ```
 #define PACKAGE_VERSION                     0xFFFFFFFF
-#define PACKAGE_VERSION_STRING              L""
+#define PACKAGE_VERSION_STRING              L"<Package Version String>"
 
 #define CURRENT_FIRMWARE_VERSION            0x00000002
-#define CURRENT_FIRMWARE_VERSION_STRING     L""
+#define CURRENT_FIRMWARE_VERSION_STRING     L"<Current firmware version string>"
 #define LOWEST_SUPPORTED_FIRMWARE_VERSION   0x00000001
 
 #define IMAGE_ID                            SIGNATURE_64('_', '_', '_', '_', '_', '_', '_', '_')
-#define IMAGE_ID_STRING                     L""
+#define IMAGE_ID_STRING                     L"<Image ID string>"
 
 #define IMAGE_TYPE_ID_GUID    {0xe698490d, 0xc1fa, 0x47fd, { 0x86, 0x3, 0x69, 0xcd, 0x67, 0x8c, 0x5c, 0x39} }
 ```
