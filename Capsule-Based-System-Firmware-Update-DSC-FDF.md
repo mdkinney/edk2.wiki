@@ -144,8 +144,8 @@ FILE FREEFORM = PCD(gEfiSignedCapsulePkgTokenSpaceGuid.PcdEdkiiPkcs7TestPublicKe
 !endif
 ```
 
-## Add new `[FV]` and `[FmpPayload]` Sections to Platform FDF
--------------------------------------------------------------
+## Add `[FV]` `[FmpPayload]` and `[Capsule]`Sections to Platform FDF
+--------------------------------------------------------------------
 Add the following `[FV]` and `[FmpPayload]` sections to the platform FDF file to
 build the FMP payload and wrap it up in a signed capsule that is signed using a
 PKCS7 certificate.
