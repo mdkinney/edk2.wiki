@@ -32,7 +32,7 @@ mkdir ./demoCA/newcerts
 
 ## Generate a new Self-signed X.509 Certificate Chain
 
-**NOTE:**  The following steps demonstrate how to generate 3-layer certificate chain (RootCA -> IntermediateCA -> SigningCert) with OpenSSL commands.  The user user MUST set a UNIQUE prefix on all three different certificates.  The prefix used in all examples below is `New`. 
+**NOTE:**  The following steps demonstrate how to generate 3-layer certificate chain (RootCA -> IntermediateCA -> SigningCert) with OpenSSL commands.  The user user should use a unique prefix on all three certificates.  The prefix used in this demonstration is `New`. 
 
 ## Generate the Root Pair
 
