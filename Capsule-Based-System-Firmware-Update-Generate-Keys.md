@@ -1,8 +1,8 @@
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
 
-These instructions generate a new PKCS7 Certificate Chain using OpenSSL command line utilities.
+These instructions generate a new X.509 Certificate Chain using OpenSSL command line utilities.
 
-**NOTE:** These instructions only cover how to generate a new PKCS7 Certificate Chain.  It is up to the product owner to properly handle and protect a PKCS7 Certificate Chain used to sign capsule based system firmware update images. 
+**NOTE:** These instructions only cover how to generate a new X.509 Certificate Chain.  It is up to the product owner to properly handle and protect a X.509 Certificate Chain used to sign capsule based system firmware update images. 
 
 ## Setup OpenSSL Command Line Utilities Environment
 
@@ -30,7 +30,7 @@ echo 01 > ./demoCA/serial
 mkdir ./demoCA/newcerts
 ```
 
-## Generate a new PKCS7 Certificate Chain
+## Generate a new X.509 Certificate Chain
 
 **NOTE:** User MUST set a UNIQUE prefix on all files when generating a new certificate.  The prefix used in all examples below is `New`.
 
@@ -89,7 +89,7 @@ openssl pkcs12 -export -out NewCert.pfx -inkey NewCert.key -in NewCert.crt
 openssl pkcs12 -in NewCert.pfx -nodes -out NewCert.pem
 ```
 
-## Verify new PKCS7 Certificate Chain
+## Verify new X.509 Certificate Chain
 
 Sign a Binary File:
 
