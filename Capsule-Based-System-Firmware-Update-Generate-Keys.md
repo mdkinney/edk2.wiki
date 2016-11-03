@@ -23,11 +23,11 @@ The `openssl.cnf` file must be reviewed to find the current CA path setting.
 The following initialization steps may be required:
 
 ```
-rd ./demoCA /S/Q
-mkdir ./demoCA
-echo "" > ./demoCA/index.txt
-echo 01 > ./demoCA/serial
-mkdir ./demoCA/newcerts
+rd .\demoCA /S/Q
+mkdir .\demoCA
+echo "" > .\demoCA\index.txt
+echo 01 > .\demoCA\serial
+mkdir .\demoCA\newcerts
 ```
 
 ## Generate a new Self-signed X.509 Certificate Chain
