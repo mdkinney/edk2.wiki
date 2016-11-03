@@ -1,8 +1,8 @@
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
 
-These instructions generate a new X.509 Certificate Chain using OpenSSL command line utilities.
+These instructions generate a new self-signed X.509 Certificate Chain using OpenSSL command line utilities for demonstration purpose in capsule signing.
 
-**NOTE:** These instructions only cover how to generate a new X.509 Certificate Chain.  It is up to the product owner to properly handle and protect a X.509 Certificate Chain used to sign capsule based system firmware update images. 
+**NOTE:** These instructions only cover how to generate a new X.509 Certificate Chain.  It is up to the product owner to properly handle and protect a the cryptographic pair of private keys and public X.509 certificates used to sign capsule based system firmware update images. 
 
 ## Setup OpenSSL Command Line Utilities Environment
 
@@ -30,17 +30,19 @@ echo 01 > ./demoCA/serial
 mkdir ./demoCA/newcerts
 ```
 
-## Generate a new X.509 Certificate Chain
+## Generate a new Self-signed X.509 Certificate Chain
 
-**NOTE:** User MUST set a UNIQUE prefix on all files when generating a new certificate.  The prefix used in all examples below is `New`.
+**NOTE:**  The following steps demonstrate how to generate 3-layer certificate chain (RootCA -> IntermediateCA -> SigningCert) with OpenSSL commands.  The user user MUST set a UNIQUE prefix on all three different certificates.  The prefix used in all examples below is `New`. 
 
-Generate a new key:
+## Generate the Root Pair
+
+Generate a Root Key:
 
 ```
 openssl genrsa -aes256 -out NewRoot.key 2048
 ```
 
-Generate a new certificate:
+Generate a self-signed Root Certificate:
 
 ```
 openssl req -new -x509 -days 3650 -key NewRoot.key -out NewRoot.crt
@@ -48,15 +50,15 @@ openssl x509 -in NewRoot.crt -out NewRoot.cer -outform DER
 openssl x509 -inform DER -in NewRoot.cer -outform PEM -out NewRoot.pub.pem
 ```
 
-## Generate Sub Certificate
+## Generate the Intermediate Pair
 
-Generate key:
+Generate the Intermediate Key:
 
 ```
 openssl genrsa -aes256 -out NewSub.key 2048
 ```
 
-Generate certificate:
+Generate the Intermediate Certificate:
 
 ```
 openssl req -new -days 3650 -key NewSub.key -out NewSub.csr
@@ -65,15 +67,15 @@ openssl x509 -in NewSub.crt -out NewSub.cer -outform DER
 openssl x509 -inform DER -in NewSub.cer -outform PEM -out NewSub.pub.pem
 ```
 
-## Generate User Certificate
+## Generate User Key Pair for Data Signing
 
-Generate key:
+Generate User Key:
 
 ```
 openssl genrsa -aes256 -out NewCert.key 2048
 ```
 
-Generate certificate:
+Generate User Certificate:
 
 ```
 openssl req -new -days 3650 -key NewCert.key -out NewCert.csr
@@ -82,22 +84,22 @@ openssl x509 -in NewCert.crt -out NewCert.cer -outform DER
 openssl x509 -inform DER -in NewCert.cer -outform PEM -out NewCert.pub.pem
 ```
 
-Convert Key and Certificate for signing.  Password is removed with `-nodes` flag.
+Convert Key and Certificate for signing.  Password is removed with `-nodes` flag for convenience in this demonstration.
 
 ```
 openssl pkcs12 -export -out NewCert.pfx -inkey NewCert.key -in NewCert.crt
 openssl pkcs12 -in NewCert.pfx -nodes -out NewCert.pem
 ```
 
-## Verify new X.509 Certificate Chain
+## Verify Data Signing & Verification with new X.509 Certificate Chain
 
-Sign a Binary File:
+Sign a Binary File to generate a detached PKCS7 signature:
 
 ```
 openssl smime -sign -binary -signer NewCert.pem -outform DER -md sha256 -certfile NewSub.pub.pem -out test.bin.p7 -in test.bin
 ```
 
-Authenticate Signature of a Binary File:
+Verify PKCS7 Signature of a Binary File:
 
 ```
 openssl smime -verify -inform DER -in test.bin.p7 -content test.bin -CAfile NewRoot.pub.pem -out test.org.bin
