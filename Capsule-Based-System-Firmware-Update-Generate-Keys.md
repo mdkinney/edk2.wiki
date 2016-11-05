@@ -2,7 +2,7 @@ Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Upd
 
 These instructions generate a new self-signed X.509 Certificate Chain using OpenSSL command line utilities for demonstration purpose in capsule signing.
 
-**NOTE:** These instructions only cover how to generate a new X.509 Certificate Chain.  It is up to the product owner to properly handle and protect a the cryptographic pair of private keys and public X.509 certificates used to sign capsule based system firmware update images. 
+**NOTE:** These instructions only cover how to generate a new X.509 Certificate Chain.  It is up to the product owner to properly handle and protect a the cryptographic pair of private keys and public X.509 certificates used to sign and authenticate capsule based system firmware update images. 
 
 ## Setup OpenSSL Command Line Utilities Environment
 
