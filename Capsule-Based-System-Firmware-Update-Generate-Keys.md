@@ -28,89 +28,80 @@ type NUL > .\demoCA\index.txt
 echo 01 > .\demoCA\serial
 ```
 
-The demonstration below also requires a test file called `test.bin`:
-
-```
-echo Hello World > test.bin
-```
-
 ## Generate a new Self-signed X.509 Certificate Chain
 
 The following steps demonstrate how to generate 3-layer certificate chain (RootCA -> IntermediateCA -> SigningCert) with OpenSSL commands.  The user user should use a unique prefix on all three certificates.  The prefix used in the demonstration below is `New`.
 
 The private key files are password protected using the `-aes256` flag.  The sequence of commands prompt for this password many times.
 
-The `openssl req -new` commands have several prompts for information.  A different value for `commonnname` must be provided for each of the 3 certificates.
+The `openssl req -new` commands have several prompts for information.  A unique value for `Common Name` must be provided for each of the 3 certificates.
 
 ## Generate the Root Pair
 
 Generate a Root Key:
 
-```
-openssl genrsa -aes256 -out NewRoot.key 2048
-```
+`openssl genrsa -aes256 -out NewRoot.key 2048`
 
 Generate a self-signed Root Certificate:
 
-```
-openssl req -new -x509 -days 3650 -key NewRoot.key -out NewRoot.crt
-openssl x509 -in NewRoot.crt -out NewRoot.cer -outform DER
-openssl x509 -inform DER -in NewRoot.cer -outform PEM -out NewRoot.pub.pem
-```
+`openssl req -new -x509 -days 3650 -key NewRoot.key -out NewRoot.crt`
+
+`openssl x509 -in NewRoot.crt -out NewRoot.cer -outform DER`
+
+`openssl x509 -inform DER -in NewRoot.cer -outform PEM -out NewRoot.pub.pem`
+
 
 ## Generate the Intermediate Pair
 
 Generate the Intermediate Key:
 
-```
-openssl genrsa -aes256 -out NewSub.key 2048
-```
+`openssl genrsa -aes256 -out NewSub.key 2048`
 
 Generate the Intermediate Certificate:
 
-```
-openssl req -new -days 3650 -key NewSub.key -out NewSub.csr
-openssl ca -extensions v3_ca -in NewSub.csr -days 3650 -out NewSub.crt -cert NewRoot.crt -keyfile NewRoot.key
-openssl x509 -in NewSub.crt -out NewSub.cer -outform DER
-openssl x509 -inform DER -in NewSub.cer -outform PEM -out NewSub.pub.pem
-```
+`openssl req -new -days 3650 -key NewSub.key -out NewSub.csr`
+
+`openssl ca -extensions v3_ca -in NewSub.csr -days 3650 -out NewSub.crt -cert NewRoot.crt -keyfile NewRoot.key`
+
+`openssl x509 -in NewSub.crt -out NewSub.cer -outform DER`
+
+`openssl x509 -inform DER -in NewSub.cer -outform PEM -out NewSub.pub.pem`
 
 ## Generate User Key Pair for Data Signing
 
 Generate User Key:
 
-```
-openssl genrsa -aes256 -out NewCert.key 2048
-```
+`openssl genrsa -aes256 -out NewCert.key 2048`
 
 Generate User Certificate:
 
-```
-openssl req -new -days 3650 -key NewCert.key -out NewCert.csr
-openssl ca -in NewCert.csr -days 3650 -out NewCert.crt -cert NewSub.crt -keyfile NewSub.key
-openssl x509 -in NewCert.crt -out NewCert.cer -outform DER
-openssl x509 -inform DER -in NewCert.cer -outform PEM -out NewCert.pub.pem
-```
+`openssl req -new -days 3650 -key NewCert.key -out NewCert.csr`
+
+`openssl ca -in NewCert.csr -days 3650 -out NewCert.crt -cert NewSub.crt -keyfile NewSub.key`
+
+`openssl x509 -in NewCert.crt -out NewCert.cer -outform DER`
+
+`openssl x509 -inform DER -in NewCert.cer -outform PEM -out NewCert.pub.pem`
+
 
 Convert Key and Certificate for signing.  Password is removed with `-nodes` flag for convenience in this demonstration.
 
-```
-openssl pkcs12 -export -out NewCert.pfx -inkey NewCert.key -in NewCert.crt
-openssl pkcs12 -in NewCert.pfx -nodes -out NewCert.pem
-```
+`openssl pkcs12 -export -out NewCert.pfx -inkey NewCert.key -in NewCert.crt`
+
+`openssl pkcs12 -in NewCert.pfx -nodes -out NewCert.pem`
 
 ## Verify Data Signing & Verification with new X.509 Certificate Chain
 
+Create a test file called `test.bin`:
+
+`echo Hello World > test.bin`
+
 Sign a Binary File to generate a detached PKCS7 signature:
 
-```
-openssl smime -sign -binary -signer NewCert.pem -outform DER -md sha256 -certfile NewSub.pub.pem -out test.bin.p7 -in test.bin
-```
+`openssl smime -sign -binary -signer NewCert.pem -outform DER -md sha256 -certfile NewSub.pub.pem -out test.bin.p7 -in test.bin`
 
 Verify PKCS7 Signature of a Binary File:
 
-```
-openssl smime -verify -inform DER -in test.bin.p7 -content test.bin -CAfile NewRoot.pub.pem -out test.org.bin
-```
+`openssl smime -verify -inform DER -in test.bin.p7 -content test.bin -CAfile NewRoot.pub.pem -out test.org.bin`
 
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
