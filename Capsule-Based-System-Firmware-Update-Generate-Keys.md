@@ -40,68 +40,104 @@ The `openssl req -new` commands have several prompts for information.  A unique 
 
 Generate a Root Key:
 
-`openssl genrsa -aes256 -out NewRoot.key 2048`
+```
+openssl genrsa -aes256 -out NewRoot.key 2048
+```
 
 Generate a self-signed Root Certificate:
 
-`openssl req -new -x509 -days 3650 -key NewRoot.key -out NewRoot.crt`
+```
+openssl req -new -x509 -days 3650 -key NewRoot.key -out NewRoot.crt
+```
 
-`openssl x509 -in NewRoot.crt -out NewRoot.cer -outform DER`
+```
+openssl x509 -in NewRoot.crt -out NewRoot.cer -outform DER
+```
 
-`openssl x509 -inform DER -in NewRoot.cer -outform PEM -out NewRoot.pub.pem`
-
+```
+openssl x509 -inform DER -in NewRoot.cer -outform PEM -out NewRoot.pub.pem
+```
 
 ## Generate the Intermediate Pair
 
 Generate the Intermediate Key:
 
-`openssl genrsa -aes256 -out NewSub.key 2048`
+```
+openssl genrsa -aes256 -out NewSub.key 2048
+```
 
 Generate the Intermediate Certificate:
 
-`openssl req -new -days 3650 -key NewSub.key -out NewSub.csr`
+```
+openssl req -new -days 3650 -key NewSub.key -out NewSub.csr
+```
 
-`openssl ca -extensions v3_ca -in NewSub.csr -days 3650 -out NewSub.crt -cert NewRoot.crt -keyfile NewRoot.key`
+```
+openssl ca -extensions v3_ca -in NewSub.csr -days 3650 -out NewSub.crt -cert NewRoot.crt -keyfile NewRoot.key
+```
 
-`openssl x509 -in NewSub.crt -out NewSub.cer -outform DER`
+```
+openssl x509 -in NewSub.crt -out NewSub.cer -outform DER
+```
 
-`openssl x509 -inform DER -in NewSub.cer -outform PEM -out NewSub.pub.pem`
+```
+openssl x509 -inform DER -in NewSub.cer -outform PEM -out NewSub.pub.pem
+```
 
 ## Generate User Key Pair for Data Signing
 
 Generate User Key:
 
-`openssl genrsa -aes256 -out NewCert.key 2048`
+```
+openssl genrsa -aes256 -out NewCert.key 2048
+```
 
 Generate User Certificate:
 
-`openssl req -new -days 3650 -key NewCert.key -out NewCert.csr`
+```
+openssl req -new -days 3650 -key NewCert.key -out NewCert.csr
+```
 
-`openssl ca -in NewCert.csr -days 3650 -out NewCert.crt -cert NewSub.crt -keyfile NewSub.key`
+```
+openssl ca -in NewCert.csr -days 3650 -out NewCert.crt -cert NewSub.crt -keyfile NewSub.key
+```
 
-`openssl x509 -in NewCert.crt -out NewCert.cer -outform DER`
+```
+openssl x509 -in NewCert.crt -out NewCert.cer -outform DER
+```
 
-`openssl x509 -inform DER -in NewCert.cer -outform PEM -out NewCert.pub.pem`
+```
+openssl x509 -inform DER -in NewCert.cer -outform PEM -out NewCert.pub.pem
+```
 
+Convert Key and Certificate for signing.  Password is removed with `-nodes` flag for convenience in this demonstration.  If `-nodes` flag is removed, then the EDK II build prompts for a password every time a capsule is signed.
 
-Convert Key and Certificate for signing.  Password is removed with `-nodes` flag for convenience in this demonstration.
+```
+openssl pkcs12 -export -out NewCert.pfx -inkey NewCert.key -in NewCert.crt
+```
 
-`openssl pkcs12 -export -out NewCert.pfx -inkey NewCert.key -in NewCert.crt`
-
-`openssl pkcs12 -in NewCert.pfx -nodes -out NewCert.pem`
+```
+openssl pkcs12 -in NewCert.pfx -nodes -out NewCert.pem
+```
 
 ## Verify Data Signing & Verification with new X.509 Certificate Chain
 
 Create a test file called `test.bin`:
 
-`echo Hello World > test.bin`
+```
+echo Hello World > test.bin
+```
 
 Sign a Binary File to generate a detached PKCS7 signature:
 
-`openssl smime -sign -binary -signer NewCert.pem -outform DER -md sha256 -certfile NewSub.pub.pem -out test.bin.p7 -in test.bin`
+```
+openssl smime -sign -binary -signer NewCert.pem -outform DER -md sha256 -certfile NewSub.pub.pem -out test.bin.p7 -in test.bin
+```
 
 Verify PKCS7 Signature of a Binary File:
 
-`openssl smime -verify -inform DER -in test.bin.p7 -content test.bin -CAfile NewRoot.pub.pem -out test.org.bin`
+```
+openssl smime -verify -inform DER -in test.bin.p7 -content test.bin -CAfile NewRoot.pub.pem -out test.org.bin
+```
 
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
