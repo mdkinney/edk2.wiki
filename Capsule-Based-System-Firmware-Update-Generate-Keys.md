@@ -6,16 +6,14 @@ These instructions generate a new self-signed X.509 Certificate Chain using Open
 
 ## Setup OpenSSL Command Line Utilities Environment
 
-**NOTE:** Below steps are required for Windows. Linux may have setup the OpenSSL environment correctly.
+**NOTE:** Below steps may be required for Windows. Linux may have setup the OpenSSL environment correctly.
 
 ``` 
-set OPENSSL_HOME=c:\home\openssl\openssl-[version]
-set OPENSSL_CONF=%OPENSSL_HOME%\apps\openssl.cnf
+set OPENSSL_HOME=c:\OpenSSL-Win32\bin
+set OPENSSL_CONF=%OPENSSL_HOME%\openssl.cfg
 ```
 
-When OpenSSL (`req` or `ca` command) is used to generate certificates, OpenSSL uses the `openssl.cnf` file for configuration data.  The `-config path/to/openssl.cnf` flag can be used to provide a different path to a config file.
-
-The `openssl.cnf` file must be reviewed to find the current CA path setting.
+The `openssl.cfg` file must be reviewed to find the current CA path setting.
 
     [ CA_default ]
         dir = ./demoCA              # Where everything is kept
@@ -23,16 +21,26 @@ The `openssl.cnf` file must be reviewed to find the current CA path setting.
 The following initialization steps may be required:
 
 ```
-rd .\demoCA /S/Q
+rmdir /s/q .\demoCA
 mkdir .\demoCA
-echo "" > .\demoCA\index.txt
-echo 01 > .\demoCA\serial
 mkdir .\demoCA\newcerts
+type NUL > .\demoCA\index.txt
+echo 01 > .\demoCA\serial
+```
+
+The demonstration below also requires a test file called `test.bin`:
+
+```
+echo Hello World > test.bin
 ```
 
 ## Generate a new Self-signed X.509 Certificate Chain
 
-**NOTE:**  The following steps demonstrate how to generate 3-layer certificate chain (RootCA -> IntermediateCA -> SigningCert) with OpenSSL commands.  The user user should use a unique prefix on all three certificates.  The prefix used in this demonstration is `New`. 
+The following steps demonstrate how to generate 3-layer certificate chain (RootCA -> IntermediateCA -> SigningCert) with OpenSSL commands.  The user user should use a unique prefix on all three certificates.  The prefix used in the demonstration below is `New`.
+
+The private key files are password protected using the `-aes256` flag.  The sequence of commands prompt for this password many times.
+
+The `openssl req -new` commands have several prompts for information.  A different value for `commonnname` must be provided for each of the 3 certificates.
 
 ## Generate the Root Pair
 
