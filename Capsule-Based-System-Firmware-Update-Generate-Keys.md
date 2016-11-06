@@ -142,12 +142,13 @@ Verify PKCS7 Signature of a Binary File:
 openssl smime -verify -inform DER -in test.bin.p7 -content test.bin -CAfile NewRoot.pub.pem -out test.org.bin
 ```
 
-Once all the steps above have completes successfully, the following generated files are used to sign and authenticate capsule based system firmware update image:
+## Files Requires to Sign and Authenticate a Capsule Based System Firmware Update Image
 
-* **`NewRoot.cer`**: Public key that is used to set the PCD used to authenticate a signed system firmware update image.
-* **`NewRoot.pub.pem`**: Public .
+Once all the steps above have been completed successfully, the following generated files are used to sign and authenticate capsule based system firmware update images.
 
-
-
+* **`NewRoot.cer`**: Public key that is used to configure the `gEfiSecurityPkgTokenSpaceGuid.PcdPkcs7CertBuffer` PCD value.  This PCD is used by EDK II firmware to authenticate a signed system firmware update image.
+* **`NewRoot.pub.pem`**: Trusted public certificate that is passed in the `--trusted-public-cert` flag of the EDK II `Pkcs7Sign` utility.
+* **`NewSub.pub.pem`**: Other public certificate that is passed in the `--other-public-cert` flag of the EDK II `Pkcs7Sign` utility.
+* **`NewCert.pem`**: Signer private certificate that is passed in the `--signer-private-cert` flag of the EDK II `Pkcs7Sign` utility.
 
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
