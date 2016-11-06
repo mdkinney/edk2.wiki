@@ -44,7 +44,7 @@ The `IMAGE_TYPE_ID_GUID` define must be set to a new GUID value(using C structur
 platform.  This GUID value must be one of the GUID values the platform supports for Capsule Base 
 System Firmware Updates.  The PCD called `gEfiMdeModulePkgTokenSpaceGuid.PcdSystemFmpCapsuleImageTypeIdGuid`
 is set to an array of one or more of `IMAGE_TYPE_ID_GUID` values (using byte array syntax) in the
-Platform DSC file described [here](Capsule-Based-System-Firmware-Update-DSC-FDF#update-pcds-sections-of-platform-dsc).
+Platform DSC file described [here](Capsule-Based-System-Firmware-Update-DSC-FDF#platform-dsc-pcds-sections).
 
 The following `#defines` from `SystemFirmwareDescriptor.aslc` are the ones that need to be updated.
 
