@@ -142,4 +142,12 @@ Verify PKCS7 Signature of a Binary File:
 openssl smime -verify -inform DER -in test.bin.p7 -content test.bin -CAfile NewRoot.pub.pem -out test.org.bin
 ```
 
+Once all the steps above have completes successfully, the following generated files are used to sign and authenticate capsule based system firmware update image:
+
+* **`NewRoot.cer`**: Public key that is used to set the PCD used to authenticate a signed system firmware update image.
+* **`NewRoot.pub.pem`**: Public .
+
+
+
+
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
