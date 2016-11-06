@@ -5,9 +5,9 @@ Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Upd
 In order for a signed capsule to update the non-volatile storage device that that contains 
 the system firmware contents that may be updated, an instance of the `PlatformFlashAccessLib`
 must be implemented.  A template of the `PlatformFlashAccessLib` is provided in the 
-SignedCapsulePkg in the path `SignedCapsulePkg/Library/PlatformFlashAccessLibNull/PlatformFlashAccessLibNull.inf`.
+`SignedCapsulePkg` in the path `SignedCapsulePkg/Library/PlatformFlashAccessLibNull`.
 It is recommended that this new platform specific library instance be placed in a platform 
-package in the path `<Your Platform Package>/Feature/Capsule/Library/PlatformFlashAccessLib/PlatformFlashAccessLib.inf`.
+package in the path `<Your Platform Package>/Feature/Capsule/Library/PlatformFlashAccessLib`.
 This library class provides a single API to update a portion of the non-volatile storage device.
 
 ```
@@ -36,7 +36,7 @@ Complete examples of this PEIM can be found at:
 * `Vlv2TbltDevicePkg/Feature/Capsule/SystemFirmwareDescriptor`
 
 It is recommended that the System Firmware Descriptor PEIM implementation be placed in a platform 
-package in the path `<Your Platform Package>/Feature/Capsule/Library/SystemFirmwareDescriptor`.
+package in the path `<Your Platform Package>/Feature/Capsule/SystemFirmwareDescriptor`.
 
 The System Firmware Descriptor information is implemented in the file `SystemFirmwareDescriptor.aslc`.
 The version and string information must be updated for the system firmware update requirements.
