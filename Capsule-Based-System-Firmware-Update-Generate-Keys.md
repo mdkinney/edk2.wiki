@@ -32,7 +32,7 @@ echo 01 > .\demoCA\serial
 
 ## Generate a new Self-signed X.509 Certificate Chain
 
-The following steps demonstrate how to generate 3-layer certificate chain (RootCA -> IntermediateCA -> SigningCert) with OpenSSL commands.  The user user should use a unique prefix on all three certificates.  The prefix used in the demonstration below is `New`.
+The following steps demonstrate how to generate 3-layer certificate chain (RootCA -> IntermediateCA -> SigningCert) with OpenSSL commands.  A prefix should be used for all files referenced by the OpenSSL commands.  The prefix used in this demonstration is `New`.  Many of the OpenSSL commands prompt the user for input, so the OpenSSL commands list below should be run one at a time.
 
 The private key files are password protected using the `-aes256` flag.  The sequence of commands provided in this demonstration prompt for a password many times.
 
