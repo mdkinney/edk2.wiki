@@ -1,7 +1,6 @@
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
 
-## Implement a `PlatformFlashAccessLib` Instance
------------------------------------------------
+# Implement a `PlatformFlashAccessLib` Instance
 
 In order for a signed capsule to update the non-volatile storage device that that contains 
 the system firmware contents that may be updated, an instance of the `PlatformFlashAccessLib`
@@ -23,8 +22,7 @@ PerformFlashWrite (
   );
 ```
 
-## Implement a System Firmware Descriptor PEIM
-----------------------------------------------
+# Implement a System Firmware Descriptor PEIM
 
 A PEIM is used to provide a System Firmware Descriptor that provides the current system 
 firmware version information.  This information is stored in a RAW section of the PEIM FFS
@@ -64,8 +62,7 @@ The following `#defines` from `SystemFirmwareDescriptor.aslc` are the ones that 
 #define IMAGE_TYPE_ID_GUID    {0xe698490d, 0xc1fa, 0x47fd, { 0x86, 0x3, 0x69, 0xcd, 0x67, 0x8c, 0x5c, 0x39} }
 ```
 
-## Implement a System Firmware Update Configuration INI File
------------------------------------------------------------
+# Implement a System Firmware Update Configuration INI File
 
 This a System Firmware Update Configuration INI file provides the inventory of components
 in a capsule that are used by the system firmware's Firmware Management Protocol to update
