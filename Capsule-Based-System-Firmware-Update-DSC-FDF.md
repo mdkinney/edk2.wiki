@@ -55,6 +55,21 @@ Make sure the following library mappings are in the `[LibraryClasses.common.DXE_
 
 Platform DSC `[Pcds]` Sections
 ==============================
+Add the PCD `PcdEdkiiSystemFirmwareImageDescriptor` to the `[PcdsDynamicExDefault]` 
+section with a value of `{0x0}` and a maximum size large enough to hold the 
+`EDKII_SYSTEM_FIRMWARE_IMAGE_DESCRIPTOR` structure and its associated Unicode strings
+that are implemented in the `.aslc` file described 
+[here](Capsule-Based-System-Firmware-Update-Implementation#system-firmware-descriptor-peim).
+
+Also add the PCD `PcdSystemFmpCapsuleImageTypeIdGuid` to the same `[PcdsDynamicExDefault]`
+section.  This PCD is an array of one or more `IMAGE_TYPE_ID_GUID` values.  In the simplest
+configuration, this PCD is set to the one `IMAGE_TYPE_ID_GUID` value from the the `.aslc`
+file described [here](Capsule-Based-System-Firmware-Update-Implementation#system-firmware-descriptor-peim).
+The PCD value is an array of 16-bytes.
+
+The example below uses a `PcdEdkiiSystemFirmwareImageDescriptor` size of 0x100 bytes and provides
+a single GUID value for `PcdSystemFmpCapsuleImageTypeIdGuid`.
+
 ```
 [PcdsDynamicExDefault.common.DEFAULT]
 !if $(CAPSULE_ENABLE)
