@@ -233,6 +233,8 @@ CAPSULE_HEADER_SIZE         = 0x20
 CAPSULE_HEADER_INIT_VERSION = 0x1
 
 FMP_PAYLOAD = FmpPayloadSystemFirmwarePkcs7
+
+!endif
 ```
 
 Platform FDF `[Rule]` Section
