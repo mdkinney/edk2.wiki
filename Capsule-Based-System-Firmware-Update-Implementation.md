@@ -116,6 +116,6 @@ update and system firmware recovery.
 * `Vlv2TbltDevicePkg/Feature/Capsule/SystemFirmwareUpdateConfig/SystemFirmwareUpdateConfigGcc.ini`
 
 It is recommended that the System Firmware Update Configuration INI file implementation be placed
-in a platform package in the path `<Your Platform Package>/Feature/Capsule/Library/SystemFirmwareUpdateConfig`.
+in a platform package in the path `<Your Platform Package>/Feature/Capsule/SystemFirmwareUpdateConfig`.
 
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
