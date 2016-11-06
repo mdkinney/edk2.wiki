@@ -7,7 +7,7 @@ the system firmware contents that may be updated, an instance of the `PlatformFl
 must be implemented.  A template of the `PlatformFlashAccessLib` is provided in the 
 SignedCapsulePkg in the path `SignedCapsulePkg/Library/PlatformFlashAccessLibNull/PlatformFlashAccessLibNull.inf`.
 It is recommended that this new platform specific library instance be placed in a platform 
-package in the path `<Your Platform Package>/Library/PlatformFlashAccessLibNull/PlatformFlashAccessLibNull.inf`.
+package in the path `<Your Platform Package>/Feature/Capsule/Library/PlatformFlashAccessLib/PlatformFlashAccessLib.inf`.
 This library class provides a single API to update a portion of the non-volatile storage device.
 
 ```
