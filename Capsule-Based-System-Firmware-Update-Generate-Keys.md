@@ -6,7 +6,8 @@ These instructions generate a new self-signed X.509 Certificate Chain using [Ope
 
 The OpenSSL configuration and OpenSSL commands on this page were verified using the pre-built 32-bit OpenSSL for Windows binaries Version 1.0.2j Light from [https://slproweb.com/products/Win32OpenSSL.html](https://slproweb.com/products/Win32OpenSSL.html).  Other OpenSSL versions may require different OpenSSL command flags or configuration settings.
 
-## Setup OpenSSL Command Line Utilities Environment
+Setup OpenSSL Command Line Utilities Environment
+================================================
 
 **NOTE:** Below steps may be required for Windows. Linux may have setup the OpenSSL environment correctly.
 
@@ -30,23 +31,23 @@ type NUL > .\demoCA\index.txt
 echo 01 > .\demoCA\serial
 ```
 
-## Generate a new Self-signed X.509 Certificate Chain
-
+Generate a new Self-signed X.509 Certificate Chain
+==================================================
 The following steps demonstrate how to generate 3-layer certificate chain (RootCA -> IntermediateCA -> SigningCert) with OpenSSL commands.  A prefix should be used for all files referenced by the OpenSSL commands.  The prefix used in this demonstration is `New`.  Many of the OpenSSL commands prompt the user for input, so the OpenSSL commands list below should be run one at a time.
 
 The private key files are password protected using the `-aes256` flag.  The sequence of commands provided in this demonstration prompt for a password many times.
 
 The `openssl req -new` commands prompt for several pieces of information.  A unique value for `Common Name` **must** be provided for each of the 3 certificates generated or the process can not be completed. 
 
-## Generate the Root Pair
-
-Generate a Root Key:
+Generate the Root Pair
+-----------------------
+### Generate a Root Key
 
 ```
 openssl genrsa -aes256 -out NewRoot.key 2048
 ```
 
-Generate a self-signed Root Certificate:
+### Generate a self-signed Root Certificate
 
 ```
 openssl req -new -x509 -days 3650 -key NewRoot.key -out NewRoot.crt
@@ -60,15 +61,15 @@ openssl x509 -in NewRoot.crt -out NewRoot.cer -outform DER
 openssl x509 -inform DER -in NewRoot.cer -outform PEM -out NewRoot.pub.pem
 ```
 
-## Generate the Intermediate Pair
-
-Generate the Intermediate Key:
+Generate the Intermediate Pair
+------------------------------
+### Generate the Intermediate Key
 
 ```
 openssl genrsa -aes256 -out NewSub.key 2048
 ```
 
-Generate the Intermediate Certificate:
+### Generate the Intermediate Certificate
 
 ```
 openssl req -new -days 3650 -key NewSub.key -out NewSub.csr
@@ -86,15 +87,15 @@ openssl x509 -in NewSub.crt -out NewSub.cer -outform DER
 openssl x509 -inform DER -in NewSub.cer -outform PEM -out NewSub.pub.pem
 ```
 
-## Generate User Key Pair for Data Signing
-
-Generate User Key:
+Generate User Key Pair for Data Signing
+---------------------------------------
+### Generate User Key
 
 ```
 openssl genrsa -aes256 -out NewCert.key 2048
 ```
 
-Generate User Certificate:
+### Generate User Certificate
 
 ```
 openssl req -new -days 3650 -key NewCert.key -out NewCert.csr
@@ -122,28 +123,28 @@ openssl pkcs12 -export -out NewCert.pfx -inkey NewCert.key -in NewCert.crt
 openssl pkcs12 -in NewCert.pfx -nodes -out NewCert.pem
 ```
 
-## Verify Data Signing & Verification with new X.509 Certificate Chain
-
-Create a test file called `test.bin`:
+Verify Data Signing & Verification with new X.509 Certificate Chain
+-------------------------------------------------------------------
+### Create a Test File
 
 ```
 echo Hello World > test.bin
 ```
 
-Sign a Binary File to generate a detached PKCS7 signature:
+### Generate Detached PKCS7 Signature from Signed Test File
 
 ```
 openssl smime -sign -binary -signer NewCert.pem -outform DER -md sha256 -certfile NewSub.pub.pem -out test.bin.p7 -in test.bin
 ```
 
-Verify PKCS7 Signature of a Binary File:
+### Verify PKCS7 Signature of Signed Test File
 
 ```
 openssl smime -verify -inform DER -in test.bin.p7 -content test.bin -CAfile NewRoot.pub.pem -out test.org.bin
 ```
 
-## Files Requires to Sign and Authenticate a Capsule Based System Firmware Update Image
-
+X.509 Certificate Chain Files
+-----------------------------
 Once all the steps above have been completed successfully, the following generated files are used to sign and authenticate capsule based system firmware update images.
 
 * **`NewRoot.cer`**: Public key that is used to configure the `gEfiSecurityPkgTokenSpaceGuid.PcdPkcs7CertBuffer` PCD value.  This PCD is used by EDK II firmware to authenticate a signed system firmware update image.
