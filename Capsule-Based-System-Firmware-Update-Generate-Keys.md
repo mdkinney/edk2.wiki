@@ -1,8 +1,10 @@
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
 
-These instructions generate a new self-signed X.509 Certificate Chain using OpenSSL command line utilities for demonstration purpose in capsule signing.
+These instructions generate a new self-signed X.509 Certificate Chain using [OpenSSL](https://www.openssl.org) command line utilities for demonstration purpose in capsule signing.
 
-**NOTE:** These instructions only cover how to generate a new X.509 Certificate Chain.  It is up to the product owner to properly handle and protect a the cryptographic pair of private keys and public X.509 certificates used to sign and authenticate capsule based system firmware update images. 
+**NOTE:** These instructions only cover how to generate a new X.509 Certificate Chain.  It is up to the product owner to properly handle and protect a the cryptographic pair of private keys and public X.509 certificates used to sign and authenticate capsule based system firmware update images.
+
+The OpenSSL configuration and OpenSSL commands on this page were verified using the pre-built 32-bit OpenSSL for Windows binaries Version 1.0.2j Light from [https://slproweb.com/products/Win32OpenSSL.html](https://slproweb.com/products/Win32OpenSSL.html).  Other OpenSSL versions may require different OpenSSL command flags or configuration settings.
 
 ## Setup OpenSSL Command Line Utilities Environment
 
@@ -18,7 +20,7 @@ The `openssl.cfg` file must be reviewed to find the current CA path setting.
     [ CA_default ]
         dir = ./demoCA              # Where everything is kept
 
-The following initialization steps may be required:
+The following `demoCA` directory initialization steps may be required before the sequence of commands in this demonstration to work properly:
 
 ```
 rmdir /s/q .\demoCA
@@ -32,9 +34,9 @@ echo 01 > .\demoCA\serial
 
 The following steps demonstrate how to generate 3-layer certificate chain (RootCA -> IntermediateCA -> SigningCert) with OpenSSL commands.  The user user should use a unique prefix on all three certificates.  The prefix used in the demonstration below is `New`.
 
-The private key files are password protected using the `-aes256` flag.  The sequence of commands prompt for this password many times.
+The private key files are password protected using the `-aes256` flag.  The sequence of commands provided in this demonstration prompt for a password many times.
 
-The `openssl req -new` commands have several prompts for information.  A unique value for `Common Name` must be provided for each of the 3 certificates.
+The `openssl req -new` commands prompt for several pieces of information.  A unique value for `Common Name` **must** be provided for each of the 3 certificates generated or the process can not be completed. 
 
 ## Generate the Root Pair
 
