@@ -1,5 +1,16 @@
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
 
+The following steps can be used to verify that the capsule-based system firmware update
+feature has been integrated into a platform correctly.  These steps use the test signing
+keys, and it is a good idea to verify this update feature using the test signing keys
+before using product specific signing keys.  
+
+**NOTE:** Each step in this sequence depends on all the previous steps.  If any step in 
+this sequence does not match expectations, then debug and resolve the integration issue 
+before proceeding to the next step.
+
+Verification Steps
+==================
 * Build firmware image setting the `-D CAPSULE_ENABLE` flag
 
 `build -a IA32 -t VS2015x86 -p QuarkPlatformPkg/Quark.dsc -D CAPSULE_ENABLE`
