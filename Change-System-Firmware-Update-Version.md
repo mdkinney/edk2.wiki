@@ -4,7 +4,8 @@ One of the more common tasks is to update the system firmware version so the nex
 a system firmware update capsule is built with new features or bug fixes, it has a new
 version value, version string, and potentially prevents rolling back to earlier firmware
 versions.  This version information is implemented in the `.aslc` file associated with the
-System Firmware Descriptor PEIM.  The implementation of this PEIM is covered [here]().
+System Firmware Descriptor PEIM.  The implementation of this PEIM is covered 
+[here](https:Capsule-Based-System-Firmware-Update-Implementation#system-firmware-descriptor-peim).
 
 Change Version Value and Version String
 =======================================
