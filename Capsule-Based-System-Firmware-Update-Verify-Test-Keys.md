@@ -146,10 +146,9 @@ Build System Firmware Update Capsule
 
 `build -a IA32 -t VS2015x86 -p QuarkPlatformPkg/Quark.dsc -D CAPSULE_ENABLE`
 
-* Copy System Firmware Update Capsule Image with higher version to a USB drive
-
 Verify System Firmware Update Capsule
 =====================================
+* Copy System Firmware Update Capsule Image with higher version to a USB drive
 * Run `CapsuleApp.efi -D <CapsuleImage>` to dump capsule image header information.  The 
 `UpdateImageTypeId` value is the same as the ESRT `FwClass` value is also the same as the 
 Firmware Management Protocol `ImageTypeId` GUID value of `553B20F9-9154-46CE-8142-80E2AD96CD92`.
