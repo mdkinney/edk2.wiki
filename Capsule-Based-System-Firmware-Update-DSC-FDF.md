@@ -55,26 +55,41 @@ Make sure the following library mappings are in the `[LibraryClasses.common.DXE_
 
 Platform DSC `[Pcds]` Sections
 ==============================
-Add the PCD `PcdEdkiiSystemFirmwareImageDescriptor` to the `[PcdsDynamicExDefault]` 
+* Add the PCD `PcdEdkiiSystemFirmwareImageDescriptor` to the `[PcdsDynamicExDefault]` 
 section with a value of `{0x0}` and a maximum size large enough to hold the 
 `EDKII_SYSTEM_FIRMWARE_IMAGE_DESCRIPTOR` structure and its associated Unicode strings
 that are implemented in the `.aslc` file described 
 [here](Capsule-Based-System-Firmware-Update-Implementation#system-firmware-descriptor-peim).
 
-Also add the PCD `PcdSystemFmpCapsuleImageTypeIdGuid` to the same `[PcdsDynamicExDefault]`
+* Add the PCD `PcdSystemFmpCapsuleImageTypeIdGuid` to the same `[PcdsDynamicExDefault]`
 section.  This PCD is an array of one or more `IMAGE_TYPE_ID_GUID` values.  In the simplest
 configuration, this PCD is set to the one `IMAGE_TYPE_ID_GUID` value from the the `.aslc`
 file described [here](Capsule-Based-System-Firmware-Update-Implementation#system-firmware-descriptor-peim).
 The PCD value is an array of 16-bytes.
 
-The example below uses a `PcdEdkiiSystemFirmwareImageDescriptor` size of 0x100 bytes and provides
-a single GUID value for `PcdSystemFmpCapsuleImageTypeIdGuid`.
+* Add the PCD `PcdEdkiiSystemFirmwareFileGuid` to the same `[PcdsDynamicExDefault]`
+section.  This PCD is set to a GUID value that is an array of 16-bytes.  The GUID
+value may be set to the same GUID value in the `FileGuid` statement from the System Firmware 
+Update Configuration INI file described
+[here](Capsule-Based-System-Firmware-Update-Implementation#system-firmware-update-configuration-ini-file).
+In the simplest configuration, this PCD is set in the DSC file to the `FileGuid` value from the
+INI file.  
+
+**NOTE:** The INI file syntax does support more complex capsule-base system firmware update 
+scenarios where the capsule may contain multiple FFS files with update content to support
+multiple platforms or boards.  For this use case, a platform module must detect the current 
+platform or board and set the appropriate `PcdEdkiiSystemFirmwareFileGuid` value.
+
+The example below uses a `PcdEdkiiSystemFirmwareImageDescriptor` size of 0x100 bytes, a 
+single GUID value for `PcdSystemFmpCapsuleImageTypeIdGuid`, and a GUID value for 
+`PcdEdkiiSystemFirmwareFileGuid` that matches `FileGuid` statement in the INI file. 
 
 ```
 [PcdsDynamicExDefault.common.DEFAULT]
 !if $(CAPSULE_ENABLE)
   gEfiSignedCapsulePkgTokenSpaceGuid.PcdEdkiiSystemFirmwareImageDescriptor|{0x0}|VOID*|0x100
   gEfiMdeModulePkgTokenSpaceGuid.PcdSystemFmpCapsuleImageTypeIdGuid|{0xc0, 0x20, 0xaf, 0x62, 0x16, 0x70, 0x4a, 0x42, 0x9b, 0xf8, 0x9c, 0xcc, 0x86, 0x58, 0x40, 0x90}
+  gEfiSignedCapsulePkgTokenSpaceGuid.PcdEdkiiSystemFirmwareFileGuid|{0x31, 0x1c, 0x96, 0x20, 0xdc, 0x66, 0xa5, 0x48, 0x89, 0x1c, 0x25, 0x43, 0x8b, 0xde, 0x14, 0x30}
 !endif
 ```
 
