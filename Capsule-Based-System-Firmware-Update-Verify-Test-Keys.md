@@ -56,7 +56,9 @@ Parameter:
 ```
 * Run `CapsuleApp.efi -P` to view the Firmware Management Protocol details.  The details 
 should match the System Firmware Descriptor PEIM .aslc file described
-[here](Capsule-Based-System-Firmware-Update-Implementation#system-firmware-descriptor-peim)
+[here](Capsule-Based-System-Firmware-Update-Implementation#system-firmware-descriptor-peim).
+In this example, the `ImageTypeId` GUID value is `553B20F9-9154-46CE-8142-80E2AD96CD92`, the
+`Version` value is `0x3` and the `VersionName` string is `"0x00000003"`.
 ```
 ############
 # FMP DATA #
@@ -95,7 +97,11 @@ FMP (0) ImageInfo:
     HardwareInstance            - 0x0
 FMP (0) PackageInfo - Unsupported
 ```
-* Run `CapsuleApp.efi -E` to view the ESRT details.  The `FwType` should be `0x1 (SystemFirmware)`, and the `FwVersion` should be the `CURRENT_FIRMWARE_VERSION` value from the System Firmware Descriptor PEIM .aslc file.
+* Run `CapsuleApp.efi -E` to view the ESRT details.  The `FwType` should be `0x1 (SystemFirmware)`,
+and the `FwVersion` should be the `CURRENT_FIRMWARE_VERSION` value from the System Firmware 
+Descriptor PEIM .aslc file.  In this example the `FwClass` value is the same as the Firmware 
+Management Protocol `ImageTypeId` GUID value of `553B20F9-9154-46CE-8142-80E2AD96CD92`, and
+the `FwVersion` value is `0x3`.
 ```
 ##############
 # ESRT TABLE #
@@ -124,6 +130,30 @@ EFI_SYSTEM_RESOURCE_ENTRY (0):
 `build -a IA32 -t VS2015x86 -p QuarkPlatformPkg/Quark.dsc -D CAPSULE_ENABLE`
 
 * Copy System Firmware Update Capsule Image with higher version to a USB drive
+
+* Run `CapsuleApp.efi -D <CapsuleImage>` to dump capsule image header information.  The 
+`UpdateImageTypeId` value is the same as the ESRT `FwClass` value is also the same as the 
+Firmware Management Protocol `ImageTypeId` GUID value of `553B20F9-9154-46CE-8142-80E2AD96CD92`.
+```
+[FmpCapusule]
+CapsuleHeader:
+  CapsuleGuid      - 6DCBD5ED-E82D-4C44-BDA1-7194199AD92A
+  HeaderSize       - 0x20
+  Flags            - 0x50000
+  CapsuleImageSize - 0x84E4B5
+FmpHeader:
+  Version             - 0x1
+  EmbeddedDriverCount - 0x0
+  PayloadItemCount    - 0x1
+  Offset[0]           - 0x10
+FmpPayload[0] ImageHeader:
+  Version                - 0x2
+  UpdateImageTypeId      - 553B20F9-9154-46CE-8142-80E2AD96CD92
+  UpdateImageIndex       - 0x1
+  UpdateImageSize        - 0x84E45D
+  UpdateVendorCodeSize   - 0x0
+  UpdateHardwareInstance - 0x0
+```
 
 * Run `CapsuleApp.efi <CapsuleImage>` to load and process capsule
 
