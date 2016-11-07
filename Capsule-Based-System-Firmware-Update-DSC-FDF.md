@@ -174,9 +174,22 @@ FILE FREEFORM = PCD(gEfiSignedCapsulePkgTokenSpaceGuid.PcdEdkiiPkcs7TestPublicKe
 
 Platform FDF `[FmpPayload]` and `[Capsule]`Sections
 ===================================================
-Add the following `[FV]` and `[FmpPayload]` sections to the platform FDF file to
-build the FMP payload and wrap it up in a signed capsule that is signed using a
-PKCS7 certificate.
+Add the following `[FV]`, `[FmpPayload]`, and `[Capsule]` sections to the platform
+FDF file to build the FMP payload and wrap it up into capsule that is signed using
+a PKCS7 certificate.
+
+* The `FILE RAW` statement with the `# PcdEdkiiSystemFirmwareFileGuid` comment must
+be updated with the same GUID value as the `FileGuid` statements from the System Firmware
+Update Configuration INI file described
+[here](Capsule-Based-System-Firmware-Update-Implementation#system-firmware-update-configuration-ini-file).
+In the simplest configuration, there is only one `FileGuid` GUID value used in the INI
+file.  If an INI file describes updates for multiple platforms or boards, then multiple
+`FileGuid` GUID value may be used.  A `FILE RAW` statement for each `FileGuid` value must be
+provided in the `[FV]` section.
+
+* The `IMAGE_TYPE_ID` statement with the `# PcdSystemFmpCapsuleImageTypeIdGuid` comment must
+be set to the `IMAGE_TYPE_ID_GUID` value from the the `.aslc` file described
+[here](Capsule-Based-System-Firmware-Update-Implementation#system-firmware-descriptor-peim).
 
 ```
 !if $(CAPSULE_ENABLE)
@@ -219,7 +232,7 @@ READ_STATUS        = TRUE
 READ_LOCK_CAP      = TRUE
 READ_LOCK_STATUS   = TRUE
 
-FILE RAW = AF9C9EB2-12AD-4D3E-A4D4-96F6C9966215 { # PcdEdkiiSystemFirmwareFileGuid
+FILE RAW = 26961C31-66DC-48A5-891C-25438BDE1430 { # PcdEdkiiSystemFirmwareFileGuid
     FD = <Your Platform FD Name>
   }
 
