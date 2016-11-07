@@ -94,7 +94,7 @@ AddressType  = 0             # 0 - relative address, 1 - absolute address.
 BaseAddress  = 0x00500000    # Base address offset on flash
 Length       = 0x001E0000    # Length
 ImageOffset  = 0x00500000    # Image offset of this SystemFirmware image
-FileGuid     = AF9C9EB2-12AD-4D3E-A4D4-96F6C9966215  # PcdEdkiiSystemFirmwareFileGuid
+FileGuid     = 26961C31-66DC-48A5-891C-25438BDE1430  # PcdEdkiiSystemFirmwareFileGuid
 ```
 
 * **`FirmwareType`**: `0` - SystemFirmware, `1` - NvRam.
@@ -102,7 +102,7 @@ FileGuid     = AF9C9EB2-12AD-4D3E-A4D4-96F6C9966215  # PcdEdkiiSystemFirmwareFil
 * **`BaseAddress`**: Base address offset of non-volatile storage device in hexidecimal (e.g. `0x00400000`)
 * **`Length`**: Image Length in hexidecimal (e.g. `0x00001000`)
 * **`ImageOffset`**: Image offset of data in FileGuid FFS file in hexidecimal (e.g. `0x00400000`)
-* **`FileGuid`**: Register format GUID of FFS File GUID in FmpPayload (e.g. `AF9C9EB2-12AD-4D3E-A4D4-96F6C996621`)
+* **`FileGuid`**: Register format GUID of FFS File GUID in FmpPayload (e.g. `26961C31-66DC-48A5-891C-25438BDE1430`)
 
 **NOTE:** A `[Name?]` section may have different `FileGuid`.  Only the ones whose `FileGuid` matches 
 `PcdEdkiiSystemFirmwareFileGuid` are used.  Non-matching ones are ignored.
