@@ -9,8 +9,8 @@ before using product specific signing keys.
 this sequence does not match expectations, then debug and resolve the integration issue 
 before proceeding to the next step.
 
-Verification Steps
-==================
+Build and Boot Firmware Image
+=============================
 * Build firmware image setting the `-D CAPSULE_ENABLE` flag
 
 `build -a IA32 -t VS2015x86 -p QuarkPlatformPkg/Quark.dsc -D CAPSULE_ENABLE`
@@ -37,6 +37,9 @@ is displayed in that log.
    Reset
 ```
 * Boot target to UEFI Shell
+
+Verify Capsule Stuctures
+========================
 * Copy `CapsuleApp.efi` to a USB drive
 * Attach USB drive with`CapsuleApp.efi`
 * Run `CapsuleApp.efi` with no parameters to see the help information
@@ -133,6 +136,9 @@ EFI_SYSTEM_RESOURCE_ENTRY (0):
   LastAttemptVersion       - 0x0
   LastAttemptStatus        - 0x0 (Success)
 ```
+
+Build System Firmware Update Capsule
+====================================
 * Update System Firmware Descriptor PEIM .aslc file to a higher version by updating the
 `CURRENT_FIRMWARE_VERSION` and `CURRENT_FIRMWARE_VERSION_STRING` defines.  This file is described
 [here](Capsule-Based-System-Firmware-Update-Implementation#system-firmware-descriptor-peim)
@@ -142,6 +148,8 @@ EFI_SYSTEM_RESOURCE_ENTRY (0):
 
 * Copy System Firmware Update Capsule Image with higher version to a USB drive
 
+Verify System Firmware Update Capsule
+=====================================
 * Run `CapsuleApp.efi -D <CapsuleImage>` to dump capsule image header information.  The 
 `UpdateImageTypeId` value is the same as the ESRT `FwClass` value is also the same as the 
 Firmware Management Protocol `ImageTypeId` GUID value of `553B20F9-9154-46CE-8142-80E2AD96CD92`.
