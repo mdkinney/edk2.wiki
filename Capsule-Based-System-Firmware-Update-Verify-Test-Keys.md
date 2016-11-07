@@ -158,7 +158,7 @@ CapsuleHeader:
   CapsuleGuid      - 6DCBD5ED-E82D-4C44-BDA1-7194199AD92A
   HeaderSize       - 0x20
   Flags            - 0x50000
-  CapsuleImageSize - 0x84E4B5
+  CapsuleImageSize - 0x84E535
 FmpHeader:
   Version             - 0x1
   EmbeddedDriverCount - 0x0
@@ -168,19 +168,76 @@ FmpPayload[0] ImageHeader:
   Version                - 0x2
   UpdateImageTypeId      - 553B20F9-9154-46CE-8142-80E2AD96CD92
   UpdateImageIndex       - 0x1
-  UpdateImageSize        - 0x84E45D
+  UpdateImageSize        - 0x84E4DD
   UpdateVendorCodeSize   - 0x0
   UpdateHardwareInstance - 0x0
 ```
 
-* Run `CapsuleApp.efi <CapsuleImage>` to load and process capsule
+* Run `CapsuleApp.efi <CapsuleImage>` to load and process the system firmware update capsule.
 
 * If logging is enabled, then view the boot log to verify capsule processing.
 
 * Run `CapsuleApp.efi -P` to view the Firmware Management Protocol details.  The details 
 should match the updated version information in the System Firmware Descriptor PEIM .aslc file.
-
-* Run `CapsuleApp.efi -e` to view the ESRT details.  The details should match the updated
+```
+############
+# FMP DATA #
+############
+FMP (0) ImageInfo:
+  DescriptorVersion  - 0x3
+  DescriptorCount    - 0x1
+  DescriptorSize     - 0x60
+  PackageVersion     - 0xFFFFFFFF
+  PackageVersionName - "Verify Test Signing Key"
+  ImageDescriptor (0)
+    ImageIndex                  - 0x1
+    ImageTypeId                 - 553B20F9-9154-46CE-8142-80E2AD96CD92
+    ImageId                     - 0x4B545F4B52415551
+    ImageIdName                 - "QuarkPlatformFdVerifyTestSigningKey"
+    Version                     - 0x4
+    VersionName                 - "0x00000004"
+    Size                        - 0x800000
+    AttributesSupported         - 0xF
+      IMAGE_UPDATABLE           - 0x1
+      RESET_REQUIRED            - 0x2
+      AUTHENTICATION_REQUIRED   - 0x4
+      IN_USE                    - 0x8
+      UEFI_IMAGE                - 0x0
+    AttributesSetting           - 0xF
+      IMAGE_UPDATABLE           - 0x1
+      RESET_REQUIRED            - 0x2
+      AUTHENTICATION_REQUIRED   - 0x4
+      IN_USE                    - 0x8
+      UEFI_IMAGE                - 0x0
+    Compatibilities             - 0x0
+      COMPATIB_CHECK_SUPPORTED  - 0x0
+    LowestSupportedImageVersion - 0x1
+    LastAttemptVersion          - 0x0
+    LastAttemptStatus           - 0x0 (Success)
+    HardwareInstance            - 0x0
+FMP (0) PackageInfo - Unsupported
+```
+* Run `CapsuleApp.efi -E` to view the ESRT details.  The details should match the updated
 version information in the System Firmware Descriptor PEIM .aslc file.
+```
+##############
+# ESRT TABLE #
+##############
+EFI_SYSTEM_RESOURCE_TABLE:
+FwResourceCount    - 0x1
+FwResourceCountMax - 0x40
+FwResourceVersion  - 0x1
+EFI_SYSTEM_RESOURCE_ENTRY (0):
+  FwClass                  - 553B20F9-9154-46CE-8142-80E2AD96CD92
+  FwType                   - 0x1 (SystemFirmware)
+  FwVersion                - 0x4
+  LowestSupportedFwVersion - 0x1
+  CapsuleFlags             - 0x1
+    PERSIST_ACROSS_RESET   - 0x0
+    POPULATE_SYSTEM_TABLE  - 0x0
+    INITIATE_RESET         - 0x0
+  LastAttemptVersion       - 0x0
+  LastAttemptStatus        - 0x0 (Success)
+```
 
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
