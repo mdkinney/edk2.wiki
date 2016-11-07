@@ -172,11 +172,11 @@ FILE FREEFORM = PCD(gEfiSignedCapsulePkgTokenSpaceGuid.PcdEdkiiPkcs7TestPublicKe
 !endif
 ```
 
-Platform FDF `[FmpPayload]` and `[Capsule]`Sections
-===================================================
-Add the following `[FV]`, `[FmpPayload]`, and `[Capsule]` sections to the platform
-FDF file to build the FMP payload and wrap it up into capsule that is signed using
-a PKCS7 certificate.
+Platform FDF `[FV]` Section
+===========================
+Add the following `[FV]` sections to the platform FDF file to build the FVs that
+contains FFS files with the update payloads.  These FVs are added to an FMP payload 
+that is wrapped into a capsule that is signed using a PKCS7 certificate.
 
 * The `FILE RAW` statement with the `# PcdEdkiiSystemFirmwareFileGuid` comment must
 be updated with the same GUID value as the `FileGuid` statements from the System Firmware
@@ -187,13 +187,8 @@ file.  If an INI file describes updates for multiple platforms or boards, then m
 `FileGuid` GUID value may be used.  A `FILE RAW` statement for each `FileGuid` value must be
 provided in the `[FV]` section.
 
-* The `IMAGE_TYPE_ID` statement with the `# PcdSystemFmpCapsuleImageTypeIdGuid` comment must
-be set to the `IMAGE_TYPE_ID_GUID` value from the the `.aslc` file described
-[here](Capsule-Based-System-Firmware-Update-Implementation#system-firmware-descriptor-peim).
-
 ```
 !if $(CAPSULE_ENABLE)
-
 [FV.CapsuleDispatchFv]
 FvAlignment        = 16
 ERASE_POLARITY     = 1
@@ -243,7 +238,20 @@ FILE RAW = ce57b167-b0e4-41e8-a897-5f4feb781d40 { # gEdkiiSystemFmpCapsuleDriver
 FILE RAW = 812136D3-4D3A-433A-9418-29BB9BF78F6E { # gEdkiiSystemFmpCapsuleConfigFileGuid
     <Your Platform Package>/Feature/Capsule/SystemFirmwareUpdateConfig/SystemFirmwareUpdateConfig.ini
   }
+!endif
+```
 
+Platform FDF `[FmpPayload]` Section
+===================================
+Add the following `[FmpPayload]` section to the platform FDF file to build the FMP payload
+and that is wrapped into a capsule that is signed using a PKCS7 certificate.
+
+* The `IMAGE_TYPE_ID` statement with the `# PcdSystemFmpCapsuleImageTypeIdGuid` comment must
+be set to the `IMAGE_TYPE_ID_GUID` value from the the `.aslc` file described
+[here](Capsule-Based-System-Firmware-Update-Implementation#system-firmware-descriptor-peim).
+
+```
+!if $(CAPSULE_ENABLE)
 [FmpPayload.FmpPayloadSystemFirmwarePkcs7]
 IMAGE_HEADER_INIT_VERSION = 0x02
 IMAGE_TYPE_ID             = 62af20c0-7016-424a-9bf8-9ccc86584090 # PcdSystemFmpCapsuleImageTypeIdGuid
@@ -253,7 +261,16 @@ MONOTONIC_COUNT           = 0x2
 CERTIFICATE_GUID          = 4AAFD29D-68DF-49EE-8AA9-347D375665A7 # PKCS7
 
 FV = SystemFirmwareUpdateCargo
+!endif
+```
 
+Platform FDF `[Capsule]` Section
+================================
+Add the following `[Capsule]` section to the platform FDF file to wrap the FMP payload
+into capsule that is signed using a PKCS7 certificate.
+
+```
+!if $(CAPSULE_ENABLE)
 [Capsule.<YourPlatformName>FirmwareUpdateCapsuleFmpPkcs7]
 CAPSULE_GUID                = 6dcbd5ed-e82d-4c44-bda1-7194199ad92a # gEfiFmpCapsuleGuid
 CAPSULE_FLAGS               = PersistAcrossReset,InitiateReset
@@ -261,7 +278,6 @@ CAPSULE_HEADER_SIZE         = 0x20
 CAPSULE_HEADER_INIT_VERSION = 0x1
 
 FMP_PAYLOAD = FmpPayloadSystemFirmwarePkcs7
-
 !endif
 ```
 
