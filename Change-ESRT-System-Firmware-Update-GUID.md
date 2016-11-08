@@ -22,13 +22,13 @@ to the same new GUID value used for `IMAGE_TYPE_ID_GUID`.
 * Update target with new firmware image
 * Run `CapsuleApp -E` to see current ESRT GUID in the `FwType` field.
 
-**NOTE:** If an attempt is made to use `CapsuleApp.efi <CapsuleImage>`to update the firmware using
+**NOTE:** If an attempt is made to use `CapsuleApp.efi <CapsuleImage>` to update the firmware using
 a capsule that uses the old ESRT GUID value, the update will fail.  Capsules must also be updated
 with the new GUID value.
 
 * Change `[FmpPayload]` section `IMAGE_TYPE_ID` field in Platform FDF file to the same new GUID 
 value used for `IMAGE_TYPE_ID_GUID` in the `SystemFirmwareDescriptor.aslc` file.
 * Build capsule image.
-* CapsuleApp.efi <CapsuleFile> for newly generated capsules works.
+* `CapsuleApp.efi <CapsuleImage>` for newly generated capsules works.
 
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
