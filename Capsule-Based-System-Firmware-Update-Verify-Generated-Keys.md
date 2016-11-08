@@ -6,8 +6,10 @@ for a specific platform.  One key generation method is described
 [here](Capsule-Based-System-Firmware-Update-Generate-Keys).
 
 The steps provided in this section are focused on verifying the use of generated keys.  A 
-more complete set of verification steps are provided for verification of the test signing
-keys described [here](Capsule-Based-System-Firmware-Update-Verify-Test-Keys).
+more complete set of verification steps for the test signing key are provided 
+[here](Capsule-Based-System-Firmware-Update-Verify-Test-Keys).  These steps use the 
+`CapsuleApp.efi` utility to display and verify fields in the FMP, ESRT, and Capsule 
+structures.
 
 **NOTE:** Each step in this sequence depends on all the previous steps.  If any step in 
 this sequence does not match expectations, then debug and resolve the integration issue 
