@@ -1,6 +1,6 @@
 [Back to EDK II Features](https://github.com/mdkinney/edk2/wiki#edk-ii-features)
 
-This page describes the capsule feature along with a few of the common capsule use cases.
+This page describes the capsule feature along with the common capsule use cases for capsules.
 The [UEFI Specification](http://www.uefi.org) and the [PI Specification](http://www.uefi.org)
 provide details on the services, tables, and variables associated with the use of capsules to 
 support firmware update and recovery.  These include:
@@ -14,7 +14,7 @@ support firmware update and recovery.  These include:
 * [PI] Recovery Block I/O PPI
 * [PI] Boot in Recovery Mode PPI
 
-EDK II provides an implementation of capsule-base firmware update and firmware recovery features 
+EDK II provides an implementation of capsule-based firmware update and firmware recovery features 
 that can detect if a firmware update or a recovery image delivered through a capsule has been 
 modified.  It can also verify that the capsule applies to the platform that receives the capsule, 
 verifies that a firmware update does not violate any of the platforms's firmware rollback rules.  
