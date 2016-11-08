@@ -67,6 +67,19 @@ Build and Boot Firmware Image
 =============================
 * If the `tools_def.txt` configuration sown above is used, then set the `KEYS_PATH` and
 `KEYS_BASE_NAME` environment variables to the path and base name of generated private keys.
+The following example sets the environment variables for generated keys in a `Keys` directory
+in thew `QuarkPlaytformPkg` and a base name for the key set to `GalileoGen2`.
+```
+set KEYS_PATH=%WORKSPACE%\edk2\QuarkPlatformPkg\Keys
+set KEYS_BASE_NAME=GalileoGen2
+```
+
+These environment variable settings use the following generated private key files
+```
+QuarkPlatformPkg/Keys/GalileoGen2Root.pub.pem
+QuarkPlatformPkg/Keys/GalileoGen2Sub.pub.pem
+QuarkPlatformPkg/Keys/GelileiGen2Cert.pem
+```
 
 * Build firmware image setting the `-D CAPSULE_ENABLE` flag.   
 
