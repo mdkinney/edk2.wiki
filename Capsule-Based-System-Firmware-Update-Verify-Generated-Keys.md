@@ -15,8 +15,8 @@ structures.
 this sequence does not match expectations, then debug and resolve the integration issue 
 before proceeding to the next step.
 
-Add Generated Keys to Build Configuration
-=========================================
+Add Generated Private Keys to `tools_def.txt`
+=============================================
 * Update `Conf/tools_def.txt` to use generated private keys.  The bottom of tools_def.txt has a 
 section  labeled **Pkcs7Sign tool definitions**.  The default settings for this section does not include
 a `*_*_*_PKCS7SIGN_FLAGS` statement.  This means the test signing keys are used by default.  In order
@@ -39,19 +39,20 @@ file naming used [here](Capsule-Based-System-Firmware-Update-Generate-Keys#x509-
 helps verify that the test keys can be replaced with generated keys.  Each product owner must decide 
 on the signing method and signing tools that provide proper protection of their private keys.
 
-* Update Platform DSC file `Conf/tools_def.txt` to use generated private keys.  The bottom of `tools_def.txt has a 
-
-* Update Platform DSC file to set the PCD gEfiSecurityPkgTokenSpaceGuid.PcdPkcs7CertBuffer to 
-the generated public key.  The example below adds the generated public key to the 
-`[PcdsDynamicExVpd]` section.  `<MaxSize>` must be set to a value that is at least as big as the 
-number of bytes in the generated `<public key>`.  `<public key>` is the list of bytes from the 
-binary `.cer` file that is described 
+Add Generated Public Key to Platform DSC
+=========================================
+* Update Platform DSC file to set the PCD `gEfiSecurityPkgTokenSpaceGuid.PcdPkcs7CertBuffer`
+to the generated public key.  The example below adds the generated public key to the 
+`[PcdsDynamicExVpd]` section.  `<MaxSize>` must be set to a value that is at least as big as
+the number of bytes in the generated `<public key>`.  `<public key>` is the list of bytes 
+from the binary `.cer` file that is described
 [here](Capsule-Based-System-Firmware-Update-Generate-Keys#x509-certificate-chain-files).
-A hex dump utility may be used to convert the binary file to the list of hex values.  The example
-below shows the PCD setting for the test signing public key from the file 
+A hex dump utility may be used to convert the binary file to the list of hex values.  The 
+example below shows the PCD setting for the test signing public key from the file 
 `BaseTools\Source\Python\Pkcs7Sign\TestRoot.cer`
 
 ```
+[PcdsDynamicExVpd]
 !if $(CAPSULE_ENABLE)
   #
   # Custom public signing key from include file
@@ -73,7 +74,7 @@ Build and Boot Firmware Image
 * Boot target to Boot Manager.  The front page should **not** show a 
 ` WARNING: Test key detected.` message.  If logging is enabled, then this same 
 message should not be present in the log.  If this message is still displayed,
-then the firmware is still using the test signing keys. 
+then the firmware is still using the public test signing key. 
 
 Build System Firmware Update Capsule
 ====================================
