@@ -2,7 +2,7 @@ Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Upd
 
 * Run `CapsuleApp.efi -E` to see current ESRT GUID in the `FwType` field.
 * Generate a new GUID value.
-* Change `IMAGE_TYPE_ID_GUID` in SystemFirmwareDescriptor.aslc to new GUID Value.
+* Change `IMAGE_TYPE_ID_GUID` in `SystemFirmwareDescriptor.aslc` to new GUID Value.
 
 ```
 #define IMAGE_TYPE_ID_GUID    { 0xdd3b39b6, 0xd919, 0x46b5, { 0x89, 0x62, 0x4b, 0xb6, 0xd2, 0x27, 0x9a, 0xf7 } }
