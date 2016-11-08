@@ -1,9 +1,9 @@
 [Back to Capsule Based Firmware Update and Firmware Recovery Common Use Cases](Capsule-Based-Firmware-Update-and-Firmware-Recovery#common-capsule-use-cases)
 
-This page provides instructions to add a system firmware update feature using signed capsules.
-This feature is verified using **test signing keys**.  Instructions are also provided to 
+This page provides details on how to add the system firmware update feature using signed capsules.
+This feature may be verified using **test signing keys**.  Additional instructions are provided to 
 generate new signing keys using OpenSSL command line utilities, along with the steps to verify
-this feature using new signing keys.
+system firmware updates using generated signing keys.
 
 * [Implement Capsule related Platform Components](Capsule-Based-System-Firmware-Update-Implementation)
 * [Add **`CAPSULE_ENABLE`** feature to Platform DSC/FDF Files](Capsule-Based-System-Firmware-Update-DSC-FDF)
