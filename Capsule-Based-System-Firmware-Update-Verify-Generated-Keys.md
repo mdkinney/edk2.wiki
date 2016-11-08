@@ -65,7 +65,10 @@ example below shows the PCD setting for the test signing public key from the fil
 
 Build and Boot Firmware Image
 =============================
-* Build firmware image setting the `-D CAPSULE_ENABLE` flag
+* If the `tools_def.txt` configuration sown above is used, then set the `KEYS_PATH` and
+`KEYS_BASE_NAME` environment variables to the path and base name of generated private keys.
+
+* Build firmware image setting the `-D CAPSULE_ENABLE` flag.   
 
 `build -a IA32 -t VS2015x86 -p QuarkPlatformPkg/Quark.dsc -D CAPSULE_ENABLE`
 
