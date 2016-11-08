@@ -16,7 +16,7 @@ Build and Boot Firmware Image
 `build -a IA32 -t VS2015x86 -p QuarkPlatformPkg/Quark.dsc -D CAPSULE_ENABLE`
 
 * Update target with new firmware image
-* Boot target to Boot Managager.  The front page should show a ` WARNING: Test key detected.`
+* Boot target to Boot Manager.  The front page should show a ` WARNING: Test key detected.`
 message informing the user that a test signing key is in use and that this firmware image
 is only for development/debug purposes.  If logging is enabled, then this same message 
 is displayed in that log.
@@ -38,8 +38,8 @@ is displayed in that log.
 ```
 * Boot target to UEFI Shell
 
-Verify Capsule Stuctures
-========================
+Verify Capsule Structures
+=========================
 * Copy `CapsuleApp.efi` to a USB drive
 * Attach USB drive with`CapsuleApp.efi`
 * Run `CapsuleApp.efi` with no parameters to see the help information
