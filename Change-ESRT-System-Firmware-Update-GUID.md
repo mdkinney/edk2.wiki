@@ -27,7 +27,7 @@ a capsule that uses the old ESRT GUID value, the update will fail.  Capsules mus
 with the new GUID value.
 
 * Change `[FmpPayload]` section `IMAGE_TYPE_ID` field in Platform FDF file to the same new GUID 
-value used for `IMAGE_TYPE_ID_GUID` in the `.aslc` file.
+value used for `IMAGE_TYPE_ID_GUID` in the `SystemFirmwareDescriptor.aslc` file.
 * Build capsule image.
 * CapsuleApp.efi <CapsuleFile> for newly generated capsules works.
 
