@@ -6,12 +6,13 @@ provide details on the services, tables, and variables associated with the use o
 support firmware update and recovery.  These include:
 * [UEFI] `UpdateCapsule()` and `QueryCapsuleCapabilioties()` Runtime Services
 * [UEFI] _OsIndicationsSupported_ and _OsIndications_ UEFI Variables 
+  + Support for `EFI_OS_INDICATIONS_FILE_CAPSULE_DELIVERY_SUPPORTED` is **not** implemented.
 * [UEFI] _CapsuleNNNN_ Capsule Report Variables
 * [UEFI] Firmware Management Protocol (FMP)
 * [UEFI] EFI System Resource Table (ESRT)
 * [PI] Recovery Module PPI
 * [PI] Device Recovery Module PPI
-* [PI] Recovery Block I/O PPI
+* [PI] Recovery Block I/O PPI and Recovery Block I/O 2 PPI
 * [PI] Boot in Recovery Mode PPI
 
 EDK II provides an implementation of capsule-based firmware update and firmware recovery features 
