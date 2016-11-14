@@ -16,8 +16,8 @@ EDK II provides an implementation of capsule-based firmware update and firmware 
 
 # Common Capsule Use Cases
 
-* [Using a Signed Capsule to perform System Firmware Update](Capsule-Based-System-Firmware-Update)
-* [Using a Signed Capsule to perform a Device Firmware Update](Capsule-Based-Device-Firmware-Update)
+* [Using a Signed Capsule to Perform a System Firmware Update](Capsule-Based-System-Firmware-Update)
+* [Using a Signed Capsule to Perform a Device Firmware Update](Capsule-Based-Device-Firmware-Update)
 * [Using a Capsule to perform a CPU Microcode Update](Capsule-Based-CPU-Microcode-Update)
 * [Using a Signed Capsule as a System Firmware Recovery Image](Capsule-Based-System-Recovery-Image)
 
