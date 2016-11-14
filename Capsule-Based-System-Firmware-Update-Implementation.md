@@ -1,14 +1,10 @@
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
 
+Supporting 'SignedCapsulePkg' in an EDK II project requires several platform-specific items.
+
 `PlatformFlashAccessLib` Library Instance
 ==========================================
-In order for a signed capsule to update the non-volatile storage device that that contains 
-the system firmware contents that may be updated, an instance of the `PlatformFlashAccessLib`
-must be implemented.  A template of the `PlatformFlashAccessLib` is provided in the 
-`SignedCapsulePkg` in the path `SignedCapsulePkg/Library/PlatformFlashAccessLibNull`.
-It is recommended that this new platform specific library instance be placed in a platform 
-package in the path `<Your Platform Package>/Feature/Capsule/Library/PlatformFlashAccessLib`.
-This library class provides a single API to update a portion of the non-volatile storage device.
+In order for a signed capsule to update the non-volatile storage device that that contains the system firmware contents that may be updated, an instance of the `PlatformFlashAccessLib` must be implemented. This library class provides a single API to update a portion of the non-volatile storage device.
 
 ```
 EFI_STATUS
@@ -21,6 +17,8 @@ PerformFlashWrite (
   IN UINTN                        Length
   );
 ```
+
+A template of the `PlatformFlashAccessLib` is provided in the `SignedCapsulePkg` in the path `SignedCapsulePkg/Library/PlatformFlashAccessLibNull`. It is recommended that this new platform specific library instance be placed in your platform package (`<Your Platform Package>/Feature/Capsule/Library/PlatformFlashAccessLib`).
 
 System Firmware Descriptor PEIM
 ===============================
