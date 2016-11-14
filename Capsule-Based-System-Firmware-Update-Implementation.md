@@ -1,6 +1,6 @@
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
 
-Supporting 'SignedCapsulePkg' in an EDK II project requires several platform-specific items.
+Supporting [`SignedCapsulePkg`](https://github.com/tianocore/edk2/tree/master/SignedCapsulePkg) in an EDK II project requires several platform-specific items.
 
 `PlatformFlashAccessLib` Library Instance
 ==========================================
@@ -18,23 +18,28 @@ PerformFlashWrite (
   );
 ```
 
-A template of the `PlatformFlashAccessLib` is provided in the `SignedCapsulePkg` in the path `SignedCapsulePkg/Library/PlatformFlashAccessLibNull`. It is recommended that this new platform specific library instance be placed in your platform package (`<Your Platform Package>/Feature/Capsule/Library/PlatformFlashAccessLib`).
+A template of the `PlatformFlashAccessLib` is provided in `SignedCapsulePkg` ([`SignedCapsulePkg/Library/PlatformFlashAccessLibNull`](https://github.com/tianocore/edk2/tree/master/SignedCapsulePkg/Library/PlatformFlashAccessLibNull)). Complete examples of this library can be found in the Intel Galileo Gen 2 & MinnowBoard Max EDK II projects:
+
+* [`QuarkPlatformPkg/Feature/Capsule/Library/PlatformFlashAccessLib`](https://github.com/tianocore/edk2/tree/master/QuarkPlatformPkg/Feature/Capsule/Library/PlatformFlashAccessLib)
+* [`Vlv2TbltDevicePkg/Feature/Capsule/Library/PlatformFlashAccessLib`]
+(https://github.com/tianocore/edk2/tree/master/Vlv2TbltDevicePkg/Feature/Capsule/Library/PlatformFlashAccessLib)
+
+It is recommended that this new platform specific library instance be placed in your platform package.
+
+`<Your Platform Package>/Feature/Capsule/Library/PlatformFlashAccessLib`
 
 System Firmware Descriptor PEIM
 ===============================
-A PEIM is used to provide a System Firmware Descriptor that provides the current system 
-firmware version information.  This information is stored in a RAW section of the PEIM FFS
-file.  The PEIM is responsible for reading the RAW section and setting the `VOID*` PCD called `gEfiSignedCapsulePkgTokenSpaceGuid.PcdEdkiiSystemFirmwareImageDescriptor` to the contents of
- the RAW section.  The Firmware Management Protocol for the system firmware uses this PCD to 
-determine the current version of the system firmware.
+A PEIM is used to provide a System Firmware Descriptor that provides the current system firmware version information.  This information is stored in a RAW section of the PEIM FFS file.  The PEIM is responsible for reading the RAW section and setting the `VOID*` PCD called `gEfiSignedCapsulePkgTokenSpaceGuid.PcdEdkiiSystemFirmwareImageDescriptor` to the contents of the RAW section.  The Firmware Management Protocol for the system firmware uses this PCD to determine the current version of the system firmware.
 
-Complete examples of this PEIM can be found at:
+Complete examples of this PEIM can be found in the Intel Galileo Gen 2 & MinnowBoard Max EDK II projects:
 
-* `QuarkPlatformPkg/Feature/Capsule/SystemFirmwareDescriptor`
-* `Vlv2TbltDevicePkg/Feature/Capsule/SystemFirmwareDescriptor`
+* [`QuarkPlatformPkg/Feature/Capsule/SystemFirmwareDescriptor`](https://github.com/tianocore/edk2/tree/master/QuarkPlatformPkg/Feature/Capsule/SystemFirmwareDescriptor)
+* [`Vlv2TbltDevicePkg/Feature/Capsule/SystemFirmwareDescriptor`](https://github.com/tianocore/edk2/tree/master/Vlv2TbltDevicePkg/Feature/Capsule/SystemFirmwareDescriptor)
 
-It is recommended that the System Firmware Descriptor PEIM implementation be placed in a platform 
-package in the path `<Your Platform Package>/Feature/Capsule/SystemFirmwareDescriptor`.
+It is recommended that the System Firmware Descriptor PEIM implementation be placed under your platform package directory.
+
+`<Your Platform Package>/Feature/Capsule/SystemFirmwareDescriptor`
 
 The System Firmware Descriptor information is implemented in the file `SystemFirmwareDescriptor.aslc`.
 The version and string information must be updated for the system firmware update requirements.
@@ -44,7 +49,7 @@ System Firmware Updates.  The PCD called `gEfiMdeModulePkgTokenSpaceGuid.PcdSyst
 is set to an array of one or more of `IMAGE_TYPE_ID_GUID` values (using byte array syntax) in the
 Platform DSC file described [here](Capsule-Based-System-Firmware-Update-DSC-FDF#platform-dsc-pcds-sections).
 
-The following `#defines` from `SystemFirmwareDescriptor.aslc` are the ones that need to be updated.
+The following `#defines` from `SystemFirmwareDescriptor.aslc` need to be updated for your platform:
 
 ```
 #define PACKAGE_VERSION                     0xFFFFFFFF
@@ -62,15 +67,9 @@ The following `#defines` from `SystemFirmwareDescriptor.aslc` are the ones that 
 
 System Firmware Update Configuration INI File
 ==============================================
-This a System Firmware Update Configuration INI file provides the inventory of components
-in a capsule that are used by the system firmware's Firmware Management Protocol to update
-one or more components in the system firmware's non-volatile storage device using the 
-`PlatformFlashAccessLib` instance implemented in the step above.
+This a System Firmware Update Configuration INI file provides the inventory of components in a capsule that are used by the system firmware's Firmware Management Protocol to update one or more components in the system firmware's non-volatile storage device using the `PlatformFlashAccessLib` instance implemented in the step above.
 
-This INI file is an ASCII text file.  The first section is `[Head]`.  The value of `NumHeadUpdate`
-must be set to the number of components in the inventory.  There must be an `UpdateX` statement 
-assigned to a unique name for each component in the inventory.   The example below shows a 
-`[Head]` section that describes a single component.
+The INI file is ASCII text. The first section is `[Head]`.  The value of `NumHeadUpdate` must be set to the number of components in the inventory.  There must be an `UpdateX` statement assigned to a unique name for each component in the inventory.   The example below shows a `[Head]` section that describes a single component.
 
 ```
 [Head]
