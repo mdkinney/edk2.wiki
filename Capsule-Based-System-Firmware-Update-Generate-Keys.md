@@ -1,5 +1,7 @@
 Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Update)
 
+# How to Generate Signing Keys using OpenSSL Command Line Utilities
+
 These instructions generate a new self-signed X.509 Certificate Chain for signing UEFI Capsules, using [OpenSSL](https://www.openssl.org) command line utilities as an example.
 
 > NOTE: These instructions only cover how to generate a new X.509 Certificate Chain.  It is up to the product owner to properly handle and protect a the cryptographic pair of private keys and public X.509 certificates used to sign and authenticate capsule-based system firmware update images.
