@@ -4,19 +4,13 @@ This page describes the UEFI Capsule ("capsule") implementation in EDK II, along
 
 # Why Are Signed Capsules Important?
 
-Firmware is responsible for low-level platform initialization and the hand-off to the operating system. This means firmware establishes root-of-trust for the platform. Signed images via UEFI Capsule allow an OS-agnostic process to provide the platform with verified firmware updates.
+Firmware is responsible for low-level platform initialization and hand-off to the operating system. This means firmware establishes root-of-trust for the platform. Signed images via UEFI Capsule allow an OS-agnostic process to provide the platform with verified firmware updates, utilizing root-of-trust established by the firmware. This scenario assumes the factory-provisioned firmware and subsequent updates are signed with the same public/private keypair.
 
 # UEFI Capsule Implementation in EDK II
 
 [`SignedCapsulePkg`](https://github.com/tianocore/edk2/tree/master/SignedCapsulePkg) makes use of [OpenSSL](https://www.openssl.org/) command line utilities to sign firmware update capsules and firmware recovery images.  It also uses OpenSSL libraries to authenticate firmware update capsules and firmware recovery images before they are used.
 
-As of December 2016, [`SignedCapsulePkg`](https://github.com/tianocore/edk2/tree/master/SignedCapsulePkg) is integrated into the master branch of the [Intel Galileo 2](https://github.com/tianocore/edk2/tree/master/QuarkPlatformPkg) ("Quark") and [MinnowBoard Max](https://github.com/tianocore/edk2/tree/master/Vlv2TbltDevicePkg) platform firmware projects on EDK II. To implement this package on other EDK II platforms, please review the porting documentation.
-
-# Signing Keys for Test and Production
-
-The EDK II implementation of capsule-based firmware update and firmware recovery provides **test signing keys** that may be used during firmware development and debug.  If the EDK II implementation of capsule-based firmware update and recovery is used to build a production firmware images, production firmware updates, or production recovery images, then the product owner must create and manage their **production signing keys**.
-
-> NOTE: These instructions only cover how to generate a new X.509 Certificate Chain using OpenSSL. It is up to the product owner to properly handle and protect the cryptographic pair (private keys and public X.509 certificates) used to sign and authenticate capsule-based system firmware update images.
+As of December 2016, [`SignedCapsulePkg`](https://github.com/tianocore/edk2/tree/master/SignedCapsulePkg) is integrated into the master branch of the [Intel Galileo 2](https://github.com/tianocore/edk2/tree/master/QuarkPlatformPkg) ("Quark") and [MinnowBoard Max](https://github.com/tianocore/edk2/tree/master/Vlv2TbltDevicePkg) platform firmware projects on EDK II. To implement this package on other EDK II platforms, please review documentation for capsule use cases.
 
 # Common Use Cases for UEFI Capsule
 
@@ -24,6 +18,12 @@ The EDK II implementation of capsule-based firmware update and firmware recovery
 * [Using a Signed Capsule to Perform a Device Firmware Update](Capsule-Based-Device-Firmware-Update)
 * [Using a Capsule to perform a CPU Microcode Update](Capsule-Based-CPU-Microcode-Update)
 * [Using a Signed Capsule as a System Firmware Recovery Image](Capsule-Based-System-Recovery-Image)
+
+# Signing Keys for Test and Production
+
+The EDK II implementation of capsule-based firmware update and firmware recovery provides **test signing keys** that may be used during firmware development and debug.  If the EDK II implementation of capsule-based firmware update and recovery is used to build a production firmware images, production firmware updates, or production recovery images, then the product owner must create and manage their **production signing keys**.
+
+> NOTE: These instructions only cover how to generate a new X.509 Certificate Chain using OpenSSL. It is up to the product owner to properly handle and protect the cryptographic pair (private keys and public X.509 certificates) used to sign and authenticate capsule-based system firmware update images.
 
 # Summary of UEFI Capsule Services, Tables & Variables
 
