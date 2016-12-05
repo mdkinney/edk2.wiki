@@ -1,8 +1,17 @@
 [Back to EDK II Features](https://github.com/mdkinney/edk2/wiki#edk-ii-features)
 
-This page describes the UEFI Capsule ("capsule") feature, along with common use cases. The [UEFI Specification](http://www.uefi.org) and the [PI Specification](http://www.uefi.org) provide details on the services, tables, and variables associated with the use of capsules to support firmware update and recovery.  These include:
+This page describes the UEFI Capsule ("capsule") implementation in EDK II, along with common use cases. [EDK II](https://github.com/tianocore/edk2) provides an implementation of capsule-based firmware update and firmware recovery features that can detect if a firmware update or a recovery image delivered via UEFI Capsule has been modified ([`SignedCapsulePkg`](https://github.com/tianocore/edk2/tree/master/SignedCapsulePkg)).  It can also verify that the capsule applies to the platform that receives the capsule, and verifies that a firmware update does not violate any of the platforms's firmware rollback rules.
+
+# Why Are Signed Capsules Important?
+
+Firmware is responsible for low-level platform initialization and the hand-off to the operating system. This means firmware establishes root-of-trust for the platform. Signed images via UEFI Capsule allow an OS-agnostic process to provide the platform with verified firmware updates.
+
+# Summary of UEFI Capsule Services, Tables & Variables
+
+The [UEFI Specification](http://www.uefi.org) and the [PI Specification](http://www.uefi.org) provide details on the services, tables, and variables associated with the use of capsules for firmware update and recovery.
+
 * [UEFI] `UpdateCapsule()` and `QueryCapsuleCapabilities()` Runtime Services
-* [UEFI] _OsIndicationsSupported_ and _OsIndications_ UEFI Variables 
+* [UEFI] `_OsIndicationsSupported_` and `_OsIndications_` UEFI Variables 
   + Support for `EFI_OS_INDICATIONS_FILE_CAPSULE_DELIVERY_SUPPORTED` is **not** implemented.
 * [UEFI] _CapsuleNNNN_ Capsule Report Variables
 * [UEFI] Firmware Management Protocol (FMP)
@@ -10,11 +19,23 @@ This page describes the UEFI Capsule ("capsule") feature, along with common use 
 * [PI] Recovery Module PPI
 * [PI] Device Recovery Module PPI
 * [PI] Recovery Block I/O PPI and Recovery Block I/O 2 PPI
-* [PI] Boot to the Recovery Mode PPI
+* [PI] Boot to Recovery Mode PPI
 
-EDK II provides an implementation of capsule-based firmware update and firmware recovery features that can detect if a firmware update or a recovery image delivered via UEFI Capsule has been modified.  It can also verify that the capsule applies to the platform that receives the capsule, and verifies that a firmware update does not violate any of the platforms's firmware rollback rules. The EDK II implementation of firmware update and recovery makes use of [OpenSSL](https://www.openssl.org/) command line utilities to sign firmware update capsules and firmware recovery images.  It also uses the OpenSSL libraries to authenticate firmware update capsules and firmware recovery images before they are used.  The EDK II implementation of capsule-based firmware update and firmware recovery provides **test signing keys** that may be used during firmware development and debug.  If the EDK II implementation of capsule-based firmware update and recovery is used to build a production firmware images, production firmware updates, or production recovery images, then the product owner must create and manage their **production signing keys**.
+# UEFI Capsule Implementation in EDK II
 
-# Common Capsule Use Cases
+([`SignedCapsulePkg`](https://github.com/tianocore/edk2/tree/master/SignedCapsulePkg)) makes use of [OpenSSL](https://www.openssl.org/) command line utilities to sign firmware update capsules and firmware recovery images.  It also uses OpenSSL libraries to authenticate firmware update capsules and firmware recovery images before they are used.
+
+# Signing Keys for Test and Production
+
+The EDK II implementation of capsule-based firmware update and firmware recovery provides **test signing keys** that may be used during firmware development and debug.  If the EDK II implementation of capsule-based firmware update and recovery is used to build a production firmware images, production firmware updates, or production recovery images, then the product owner must create and manage their **production signing keys**.
+
+<Note: this document does not cover techniques for public/private key management, only information on how to generate custom signing keys. Secure firmware updates using signed packages assumes the developer verifies the integrity of the key pair.>
+
+# Implementing SignedCapsulePkg in EDK II
+
+As of December 2016, ([`SignedCapsulePkg`](https://github.com/tianocore/edk2/tree/master/SignedCapsulePkg)) is integrated into the master branch of the [Intel Galileo 2](https://github.com/tianocore/edk2/tree/master/QuarkPlatformPkg) ("Quark") and [MinnowBoard Max](https://github.com/tianocore/edk2/tree/master/Vlv2TbltDevicePkg) platform firmware projects on EDK II. To implement this package on other EDK II platforms, please review the porting documentation.
+
+# Common Use Cases for UEFI Capsule
 
 * [Using a Signed Capsule to Perform a System Firmware Update](Capsule-Based-System-Firmware-Update)
 * [Using a Signed Capsule to Perform a Device Firmware Update](Capsule-Based-Device-Firmware-Update)
