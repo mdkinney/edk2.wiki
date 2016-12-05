@@ -2,7 +2,7 @@ Back to [Capsule Based System Firmware Update](Capsule-Based-System-Firmware-Upd
 
 These instructions generate a new self-signed X.509 Certificate Chain for signing UEFI Capsules, using [OpenSSL](https://www.openssl.org) command line utilities as an example.
 
-<NOTE: These instructions only cover how to generate a new X.509 Certificate Chain.  It is up to the product owner to properly handle and protect a the cryptographic pair of private keys and public X.509 certificates used to sign and authenticate capsule-based system firmware update images.>
+> NOTE: These instructions only cover how to generate a new X.509 Certificate Chain.  It is up to the product owner to properly handle and protect a the cryptographic pair of private keys and public X.509 certificates used to sign and authenticate capsule-based system firmware update images.
 
 The OpenSSL configuration and OpenSSL commands on this page were verified using the pre-built 32-bit OpenSSL for Windows binaries Version 1.0.2j Light from [https://slproweb.com/products/Win32OpenSSL.html](https://slproweb.com/products/Win32OpenSSL.html).  Other OpenSSL versions may require different OpenSSL command flags or configuration settings.
 
