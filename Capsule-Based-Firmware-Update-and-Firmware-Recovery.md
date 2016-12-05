@@ -29,7 +29,8 @@ The [UEFI Specification](http://www.uefi.org) and the [PI Specification](http://
 
 The EDK II implementation of capsule-based firmware update and firmware recovery provides **test signing keys** that may be used during firmware development and debug.  If the EDK II implementation of capsule-based firmware update and recovery is used to build a production firmware images, production firmware updates, or production recovery images, then the product owner must create and manage their **production signing keys**.
 
-<Note: this document does not cover techniques for public/private key management, only information on how to generate custom signing keys. Secure firmware updates using signed packages assumes the developer verifies the integrity of the key pair.>
+
+> NOTE: These instructions only cover how to generate a new X.509 Certificate Chain.  It is up to the product owner to properly handle and protect a the cryptographic pair of private keys and public X.509 certificates used to sign and authenticate capsule-based system firmware update images.
 
 # Implementing SignedCapsulePkg in EDK II
 
