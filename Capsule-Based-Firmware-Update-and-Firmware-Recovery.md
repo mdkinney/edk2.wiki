@@ -23,7 +23,7 @@ The [UEFI Specification](http://www.uefi.org) and the [PI Specification](http://
 
 # UEFI Capsule Implementation in EDK II
 
-([`SignedCapsulePkg`](https://github.com/tianocore/edk2/tree/master/SignedCapsulePkg)) makes use of [OpenSSL](https://www.openssl.org/) command line utilities to sign firmware update capsules and firmware recovery images.  It also uses OpenSSL libraries to authenticate firmware update capsules and firmware recovery images before they are used.
+[`SignedCapsulePkg`](https://github.com/tianocore/edk2/tree/master/SignedCapsulePkg) makes use of [OpenSSL](https://www.openssl.org/) command line utilities to sign firmware update capsules and firmware recovery images.  It also uses OpenSSL libraries to authenticate firmware update capsules and firmware recovery images before they are used.
 
 # Signing Keys for Test and Production
 
@@ -33,7 +33,7 @@ The EDK II implementation of capsule-based firmware update and firmware recovery
 
 # Implementing SignedCapsulePkg in EDK II
 
-As of December 2016, ([`SignedCapsulePkg`](https://github.com/tianocore/edk2/tree/master/SignedCapsulePkg)) is integrated into the master branch of the [Intel Galileo 2](https://github.com/tianocore/edk2/tree/master/QuarkPlatformPkg) ("Quark") and [MinnowBoard Max](https://github.com/tianocore/edk2/tree/master/Vlv2TbltDevicePkg) platform firmware projects on EDK II. To implement this package on other EDK II platforms, please review the porting documentation.
+As of December 2016, [`SignedCapsulePkg`](https://github.com/tianocore/edk2/tree/master/SignedCapsulePkg) is integrated into the master branch of the [Intel Galileo 2](https://github.com/tianocore/edk2/tree/master/QuarkPlatformPkg) ("Quark") and [MinnowBoard Max](https://github.com/tianocore/edk2/tree/master/Vlv2TbltDevicePkg) platform firmware projects on EDK II. To implement this package on other EDK II platforms, please review the porting documentation.
 
 # Common Use Cases for UEFI Capsule
 
