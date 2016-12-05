@@ -124,21 +124,21 @@ openssl pkcs12 -export -out NewCert.pfx -inkey NewCert.key -in NewCert.crt
 openssl pkcs12 -in NewCert.pfx -nodes -out NewCert.pem
 ```
 
-# Verify Data Signing & Verification with the New X.509 Certificate Chain
+## Verify Data Signing & Verification with the New X.509 Certificate Chain
 
-## Create a Test File
+### Create a Test File
 
 ```
 echo Hello World > test.bin
 ```
 
-## Generate Detached PKCS7 Signature from Signed Test File
+### Generate Detached PKCS7 Signature from Signed Test File
 
 ```
 openssl smime -sign -binary -signer NewCert.pem -outform DER -md sha256 -certfile NewSub.pub.pem -out test.bin.p7 -in test.bin
 ```
 
-## Verify PKCS7 Signature of Signed Test File
+### Verify PKCS7 Signature of Signed Test File
 
 ```
 openssl smime -verify -inform DER -in test.bin.p7 -content test.bin -CAfile NewRoot.pub.pem -out test.org.bin
