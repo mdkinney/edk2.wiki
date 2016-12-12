@@ -5,12 +5,19 @@ feature has been integrated into a platform correctly.  These steps use the test
 keys, and it is a good idea to verify this update feature using the test signing keys
 before using product specific signing keys.  
 
-**NOTE:** Each step in this sequence depends on all the previous steps.  If any step in 
+> NOTE: Each step in this sequence depends on all the previous steps.  If any step in 
 this sequence does not match expectations, then debug and resolve the integration issue 
 before proceeding to the next step.
 
-Build and Boot Firmware Image
-=============================
+# OpenSSL Patch for `CryptoPkg`
+
+This build process uses EDK II `CryptoPkg`, which requires a patch to be applied from OpenSSL. Please verify this process has been completed before proceeding to the next step, otherwise the build will fail.
+
+EDK II CryptoPkg: <https://github.com/tianocore/edk2/tree/master/CryptoPkg>
+Patch Instructions: <https://github.com/tianocore/edk2/blob/master/CryptoPkg/Library/OpensslLib/Patch-HOWTO.txt> 
+
+# Build and Boot Firmware Image
+
 * Build firmware image setting the `-D CAPSULE_ENABLE` flag
 
 `build -a IA32 -t VS2015x86 -p QuarkPlatformPkg/Quark.dsc -D CAPSULE_ENABLE`
@@ -38,8 +45,8 @@ is displayed in that log.
 ```
 * Boot target to UEFI Shell
 
-Verify Capsule Structures
-=========================
+# Verify Capsule Structures
+
 * Copy `CapsuleApp.efi` to a USB drive
 * Attach USB drive with`CapsuleApp.efi`
 * Run `CapsuleApp.efi` with no parameters to see the help information
@@ -137,8 +144,8 @@ EFI_SYSTEM_RESOURCE_ENTRY (0):
   LastAttemptStatus        - 0x0 (Success)
 ```
 
-Build System Firmware Update Capsule
-====================================
+# Build System Firmware Update Capsule
+
 * Update System Firmware Descriptor PEIM .aslc file to a higher version by updating the
 `CURRENT_FIRMWARE_VERSION` and `CURRENT_FIRMWARE_VERSION_STRING` defines.  This file is described
 [here](Capsule-Based-System-Firmware-Update-Implementation#system-firmware-descriptor-peim)
@@ -146,8 +153,8 @@ Build System Firmware Update Capsule
 
 `build -a IA32 -t VS2015x86 -p QuarkPlatformPkg/Quark.dsc -D CAPSULE_ENABLE`
 
-Verify System Firmware Update Capsule
-=====================================
+# Verify System Firmware Update Capsule
+
 * Copy System Firmware Update Capsule Image with higher version to a USB drive
 * Run `CapsuleApp.efi -D <CapsuleImage>` to dump capsule image header information.  The 
 `UpdateImageTypeId` value is the same as the ESRT `FwClass` value is also the same as the 
