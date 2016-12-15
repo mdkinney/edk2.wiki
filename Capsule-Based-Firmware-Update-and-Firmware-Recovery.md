@@ -40,4 +40,8 @@ The [UEFI Specification](http://www.uefi.org) and the [PI Specification](http://
 * [PI] Recovery Block I/O PPI and Recovery Block I/O 2 PPI
 * [PI] Boot to Recovery Mode PPI
 
+# Additional Documentation
+
+[A Tour Beyond BIOS: Capsule Update and Recovery in EDK II](https://github.com/tianocore-docs/Docs/raw/master/White_Papers/A_Tour_Beyond_BIOS_Capsule_Update_and_Recovery_in_EDK_II.pdf) (Intel Whitepaper, Dec 2016)
+
 [Back to EDK II Features](https://github.com/mdkinney/edk2/wiki#edk-ii-features)
