@@ -1,0 +1,43 @@
+@startuml
+digraph G {
+  rankdir=BT;
+  node [shape=Mrecord,style=filled];
+
+  "Common Packages"
+  "CPU Packages"
+  "Chipset/Silicon Packages"
+  "Feature Packages"
+  "Driver Packages"
+  "Platform Packages"
+  "Board Packages"
+
+  "CPU Packages"->"Common Packages"
+  "CPU Packages"->"CPU Packages"
+
+  "Chipset/Silicon Packages"->"Common Packages"
+  "Chipset/Silicon Packages"->"CPU Packages"
+  "Chipset/Silicon Packages"->"Chipset/Silicon Packages"
+
+  "Feature Packages"->"Common Packages"
+  "Feature Packages"->"CPU Packages"
+  "Feature Packages"->"Chipset/Silicon Packages"
+
+  "Driver Packages"->"Common Packages"
+  "Driver Packages"->"Driver Packages"
+
+  "Platform Packages"->"Common Packages"
+  "Platform Packages"->"CPU Packages"
+  "Platform Packages"->"Chipset/Silicon Packages"
+  "Platform Packages"->"Feature Packages"
+  "Platform Packages"->"Driver Packages"
+  "Platform Packages"->"Platform Packages"
+
+  "Board Packages"->"Common Packages"
+  "Board Packages"->"CPU Packages"
+  "Board Packages"->"Chipset/Silicon Packages"
+  "Board Packages"->"Feature Packages"
+  "Board Packages"->"Driver Packages"
+  "Board Packages"->"Platform Packages"
+  "Board Packages"->"Board Packages"
+}
+@enduml
