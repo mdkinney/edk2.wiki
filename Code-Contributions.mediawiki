@@ -1,0 +1,7 @@
+Please refer to [https://github.com/tianocore/edk2/blob/master/Readme.md] for more information.
+
+See also
+
+[[Commit Message Format]]
+
+[[Code Style]]

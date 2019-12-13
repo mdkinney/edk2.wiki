@@ -1,0 +1,25 @@
+=== Current Lists ===
+We currently have lists for develoment discussions / patch review, announcements, requests for comments, and general discussion. These lists can all be found on Groups.io:
+
+https://edk2.groups.io/g/devel<br />
+https://edk2.groups.io/g/announce<br />
+https://edk2.groups.io/g/rfc<br />
+https://edk2.groups.io/g/discuss<br />
+
+=== Archived lists ===
+Please note that with the exception of *edk2-bugs*, the lists below are all archives. Please see the information above for the current lists. Some of these lists will be deactivated in the comming months.
+
+{| class="wikitable"
+! !! Developer Discussions !! Source Code Changes !! Issue Tracking
+|-
+| [http://www.tianocore.org/edk2/ EDK II] / [http://www.tianocore.org/udk2014/ UDK]
+| [https://lists.01.org/mailman/listinfo/edk2-devel edk2-devel] 
+| [https://lists.sourceforge.net/lists/listinfo/edk2-commits edk2-commits]
+| [https://lists.01.org/mailman/listinfo/edk2-bugs edk2-bugs]
+|-
+| [[EDK]]
+| [https://lists.sourceforge.net/lists/listinfo/efidevkit-devel efidevkit-devel]
+| [https://lists.sourceforge.net/lists/listinfo/efidevkit-commits efidevkit-commits]
+|}
+
+Some smaller projects do not have separate emails lists.  In this case, feel free to discuss these projects on either the EDK or EDK II developer discussions email lists.
