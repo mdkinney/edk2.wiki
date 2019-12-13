@@ -85,8 +85,23 @@ the allowed dependencies.
 
 ## EDK II Package Dependency Graphs
 
-**EDK II Packages skipping Platform Packages and ARM Packages** 
+**EDK II Packages**
+![EDK II Packages](./images/edk2.svg)
+
+**EDK II Packages skipping Platform Packages**
+![EDK II Packages](./images/edk2-SkipPlatforms.svg)
+
+**EDK II Packages skipping Platform Packages and ARM Packages**
 ![EDK II Packages](./images/edk2-SkipPlatformsAndArm.svg)
+
+**edk2-platforms Packages hiding unresolved packages**
+![EDK II Packages](./images/edk2-platforms-HideUnresolved2.svg)
+
+**edk2-platforms Packages with binary packages hiding unresolved packages**
+![EDK II Packages](./images/edk2-platforms-AddBinariesHideUnresolved.svg)
+
+**All packages from edk2, edk2-platforms, edk2-non-osi, and FSP**
+![EDK II Packages](./images/all.svg)
 
 # EDK II Features
 The following is a list of major EDK II features and links to pages that provide 
