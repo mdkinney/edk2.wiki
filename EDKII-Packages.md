@@ -1,5 +1,5 @@
-Within our [EDK II](http://www.tianocore.org/edk2/) project, there are various 
-packages (each sub-directory).  To discuss an issue with a package, or to 
+Within the [EDK II](http://www.tianocore.org/edk2/) project, there are various
+packages (each sub-directory).  To discuss an issue with a package, or to
 [[contribute|Code Contributions]] a code change, please consult with the package
 maintainer on the relevant [[edk2-devel]] email list.
 
@@ -83,25 +83,7 @@ the allowed dependencies.
 
 ![PackageDependencyRules](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/wiki/mdkinney/edk2/plantuml/PackageDependencyRules.puml)
 
-## EDK II Package Dependency Graphs
-
-**EDK II Packages**
-![EDK II Packages](./images/edk2.svg)
-
-**EDK II Packages skipping Platform Packages**
-![EDK II Packages](./images/edk2-SkipPlatforms.svg)
-
-**EDK II Packages skipping Platform Packages and ARM Packages**
-![EDK II Packages](./images/edk2-SkipPlatformsAndArm.svg)
-
-**edk2-platforms Packages hiding unresolved packages**
-![EDK II Packages](./images/edk2-platforms-HideUnresolved2.svg)
-
-**edk2-platforms Packages with binary packages hiding unresolved packages**
-![EDK II Packages](./images/edk2-platforms-AddBinariesHideUnresolved.svg)
-
-**All packages from edk2, edk2-platforms, edk2-non-osi, and FSP**
-![EDK II Packages](./images/all.svg)
+Graphs of the EDK II Packages from all EDK II repositories: [[EDK II Package Dependency Graphs]]
 
 # EDK II Features
 The following is a list of major EDK II features and links to pages that provide 
