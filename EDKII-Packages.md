@@ -1,7 +1,7 @@
 Within the [EDK II](http://www.tianocore.org/edk2/) project, there are various
 packages (each sub-directory).  To discuss an issue with a package, or to
-[[contribute|Code Contributions]] a code change, please consult with the package
-maintainer on the relevant [[edk2-devel]] email list.
+[[contribute|Code-Contributions]] a code change, please consult with the package
+maintainer on the relevant [[Mailing-Lists]] email list.
 
 The package maintainers are documented in the
 [Maintainers.txt](https://raw.githubusercontent.com/tianocore/edk2/master/Maintainers.txt)
@@ -34,6 +34,9 @@ overview of each package.
 * [StandaloneMmPkg](https://github.com/tianocore/edk2/tree/master/StandaloneMmPkg)
 * [UefiCpuPkg](https://github.com/tianocore/edk2/tree/master/UefiCpuPkg)
 * [UefiPayloadPkg](https://github.com/tianocore/edk2/tree/master/UefiPayloadPkg)
+
+Graphs that show the relationships between EDK II packages from all EDK II
+repositories are available on the [[EDK II Package Dependency Graphs]] page.
 
 ## EDK II Package Categories
 Packages can be grouped into different categories.  It is recommended to not 
@@ -82,8 +85,6 @@ The figure below shows a summary of the EDK II Package Dependency rules showing
 the allowed dependencies.
 
 ![PackageDependencyRules](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/wiki/mdkinney/edk2/plantuml/PackageDependencyRules.puml)
-
-Graphs of the EDK II Packages from all EDK II repositories: [[EDK II Package Dependency Graphs]]
 
 # EDK II Features
 The following is a list of major EDK II features and links to pages that provide 
